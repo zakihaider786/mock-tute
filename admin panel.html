@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MockTute - Admin Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: #f8fafc;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #ffffff;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            transition: transform 0.3s ease;
+            border-right: 1px solid #e5e7eb;
+            z-index: 1000;
+        }
+
+        .sidebar .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 12px;
+            margin-bottom: 32px;
+        }
+
+        .sidebar .book-logo {
+            position: relative;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #8a2be2, #6a0dad);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(138, 43, 226, 0.3);
+        }
+
+        .sidebar .book-logo i {
+            color: white;
+            font-size: 18px;
+        }
+
+        .sidebar .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: #6a0dad;
+            letter-spacing: -0.3px;
+        }
+
+        .sidebar .nav-links {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar .nav-links a,
+        .sidebar .nav-links .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #374151;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .sidebar .nav-links a:hover,
+        .sidebar .nav-links .dropdown-toggle:hover {
+            background: #f3f4f6;
+            color: #6a0dad;
+        }
+
+        .sidebar .nav-links a.active,
+        .sidebar .nav-links .dropdown-toggle.active {
+            background: linear-gradient(135deg, #8a2be2, #6a0dad);
+            color: white;
+            font-weight: 600;
+        }
+
+        .sidebar .nav-links a.active i,
+        .sidebar .nav-links .dropdown-toggle.active i {
+            color: white;
+        }
+
+        .sidebar .nav-links i {
+            font-size: 18px;
+            color: #6b7280;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar .dropdown {
+            position: relative;
+        }
+
+        .sidebar .dropdown-menu {
+            display: none;
+            margin-left: 36px;
+            padding: 8px 0;
+            background: #f9fafb;
+            border-radius: 6px;
+            margin-top: 4px;
+        }
+
+        .sidebar .dropdown-menu.active {
+            display: block;
+        }
+
+        .sidebar .dropdown-menu a {
+            padding: 8px 16px;
+            font-size: 14px;
+            color: #374151;
+            font-weight: 400;
+        }
+
+        .sidebar .dropdown-menu a:hover {
+            background: #e5e7eb;
+            color: #6a0dad;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .top-nav {
+            background: #ffffff;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-nav .search-container {
+            display: flex;
+            align-items: center;
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .top-nav .search-bar {
+            display: flex;
+            align-items: center;
+            background: #f9fafb;
+            padding: 10px 16px;
+            border-radius: 8px;
+            width: 100%;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s ease;
+        }
+
+        .top-nav .search-bar:focus-within {
+            background: #ffffff;
+            border-color: #6a0dad;
+            box-shadow: 0 0 0 3px rgba(106, 13, 173, 0.1);
+        }
+
+        .top-nav .search-bar i {
+            color: #9ca3af;
+            font-size: 16px;
+            margin-right: 12px;
+        }
+
+        .top-nav .search-bar input {
+            background: none;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            color: #374151;
+            width: 100%;
+            font-weight: 400;
+        }
+
+        .top-nav .search-bar input::placeholder {
+            color: #9ca3af;
+        }
+
+        .top-nav .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .top-nav .nav-right .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #6b7280;
+        }
+
+        .top-nav .nav-right .icon-btn:hover {
+            background: #f3f4f6;
+            color: #374151;
+            border-color: #d1d5db;
+        }
+
+        .top-nav .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .top-nav .profile .avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #8a2be2, #6a0dad);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .top-nav .profile .profile-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .top-nav .profile .profile-info .name {
+            font-size: 14px;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        .top-nav .profile .profile-info .role {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .content-area {
+            padding: 24px 32px;
+            flex-grow: 1;
+        }
+
+        .loading-spinner {
+            display: none;
+            font-size: 40px;
+            color: #6a0dad;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        .loading-spinner.active {
+            display: block;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .content-section {
+            width: 100%;
+            max-width: 1400px;
+            margin: auto;
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            font-size: 24px;
+            color: #6a0dad;
+            cursor: pointer;
+            z-index: 1001;
+            background: white;
+            padding: 8px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .page-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .search-input {
+            padding: 10px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            width: 280px;
+        }
+
+        .status-filter {
+            padding: 10px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8a2be2, #6a0dad);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(138, 43, 226, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f9fafb;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            background: #f3f4f6;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            background: white;
+        }
+
+        .table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .table th,
+        .table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #f3f4f6;
+            vertical-align: middle;
+        }
+
+        .table th {
+            background: #f9fafb;
+            font-weight: 500;
+            color: #374151;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .table tbody tr:hover {
+            background: #f9fafb;
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .user-details h4 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #111827;
+            margin-bottom: 2px;
+        }
+
+        .user-details p {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .course-info h4 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .view-more {
+            color: #06b6d4;
+            font-size: 12px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .view-more:hover {
+            text-decoration: underline;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-inactive {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+
+        .payment-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .payment-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .payment-paid .payment-dot {
+            background: #10b981;
+        }
+
+        .payment-due .payment-dot {
+            background: #f59e0b;
+        }
+
+        .payment-cancelled .payment-dot {
+            background: #ef4444;
+        }
+
+        .payment-paid {
+            color: #10b981;
+        }
+
+        .payment-due {
+            color: #f59e0b;
+        }
+
+        .payment-cancelled {
+            color: #ef4444;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+
+        .action-btn.edit {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .action-btn.delete {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .action-btn.view {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            height: 44px;
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #111827;
+            background: #ffffff;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: #6a0dad;
+            box-shadow: 0 0 0 3px rgba(106, 13, 173, 0.1);
+        }
+
+        select.form-control {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 12px center;
+            background-repeat: no-repeat;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+
+        textarea.form-control {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transform: translateX(300px);
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #e5e7eb;
+            min-width: 300px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 4px solid #10b981;
+        }
+
+        .notification.error {
+            border-left: 4px solid #ef4444;
+        }
+
+        .notification.info {
+            border-left: 4px solid #3b82f6;
+        }
+
+        .notification .icon {
+            font-size: 18px;
+        }
+
+        .notification.success .icon {
+            color: #10b981;
+        }
+
+        .notification.error .icon {
+            color: #ef4444;
+        }
+
+        .notification.info .icon {
+            color: #3b82f6;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .modal-close:hover {
+            color: #374151;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .pagination button {
+            padding: 8px 12px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .pagination button:hover {
+            background: #f3f4f6;
+        }
+
+        .pagination button.active {
+            background: #6a0dad;
+            color: white;
+            border-color: #6a0dad;
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .top-nav {
+                padding: 16px 20px;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .page-actions {
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mobile-toggle" id="mobile-toggle">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <nav class="sidebar" id="sidebar">
+        <div>
+            <div class="logo-container">
+                <div class="book-logo">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="logo-text">MockTute</div>
+            </div>
+            <div class="nav-links">
+                <a href="#" id="dashboard-link" class="active">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+                <div class="dropdown">
+                    <div class="dropdown-toggle" id="mock-test-toggle">
+                        <i class="fas fa-file-alt"></i>
+                        Mock Test
+                        <i class="fas fa-chevron-down" style="margin-left: auto;"></i>
+                    </div>
+                    <div class="dropdown-menu" id="mock-test-menu">
+                        <a href="#" id="categories-link">Categories</a>
+                        <a href="#" id="mock-test-list-link">Mock Test List</a>
+                        <a href="#" id="add-mock-test-link">Add Mock Test</a>
+                    </div>
+                </div>
+                <a href="#" id="students-link">
+                    <i class="fas fa-users"></i>
+                    Students
+                </a>
+                <a href="#" id="enrollment-link">
+                    <i class="fas fa-user-plus"></i>
+                    Enrollment
+                </a>
+                <a href="#" id="course-management-link">
+                    <i class="fas fa-book-open"></i>
+                    Course Management
+                </a>
+                <a href="#" id="user-feedback-link">
+                    <i class="fas fa-comments"></i>
+                    User Feedback
+                </a>
+                <a href="#" id="reports-link">
+                    <i class="fas fa-file-export"></i>
+                    Reports
+                </a>
+                <a href="#" id="admin-profile-link">
+                    <i class="fas fa-user-shield"></i>
+                    Admin Profile
+                </a>
+                <a href="#" id="settings-link">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+                <a href="#" id="logout-link">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="top-nav">
+            <div class="search-container">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search anything" id="search-input">
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="icon-btn" id="language-btn" title="Language">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="icon-btn" id="messages-btn" title="Messages">
+                    <i class="fas fa-comment-alt"></i>
+                </div>
+                <div class="icon-btn" id="notifications-btn" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="profile" id="profile-dropdown">
+                    <div class="profile-info">
+                        <span class="name">Amit Sharma</span>
+                        <span class="role">Administrator</span>
+                    </div>
+                    <div class="avatar">AS</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div class="loading-spinner" id="loading-spinner">
+                <i class="fas fa-spinner"></i>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div class="content-section active" id="dashboard-section">
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3 id="total-students">1,234</h3>
+                        <p>Total Students</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="active-courses">6</h3>
+                        <p>Active Courses</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="mock-tests">6</h3>
+                        <p>Mock Tests</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>95%</h3>
+                        <p>Success Rate</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Activities</h2>
+                        <button class="btn btn-secondary">View All</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Course</th>
+                                    <th>Action</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-activities">
+                                <tr>
+                                    <td>Rahul Verma</td>
+                                    <td>Python</td>
+                                    <td><span class="badge badge-success">Enrolled</span></td>
+                                    <td>2 hours ago</td>
+                                </tr>
+                                <tr>
+                                    <td>Priya Sharma</td>
+                                    <td>OLevel</td>
+                                    <td><span class="badge badge-info">Test Completed</span></td>
+                                    <td>5 hours ago</td>
+                                </tr>
+                                <tr>
+                                    <td>Vikram Singh</td>
+                                    <td>CCC</td>
+                                    <td><span class="badge badge-warning">In Progress</span></td>
+                                    <td>1 day ago</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students Section -->
+            <div class="content-section" id="students-section">
+                <div class="page-header">
+                    <h1 class="page-title">Students</h1>
+                    <div class="page-actions">
+                        <input type="text" placeholder="Search by name" class="search-input" id="student-search">
+                        <select class="status-filter" id="status-filter">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="suspended">Suspended</option>
+                        </select>
+                        <button class="btn btn-primary" id="add-student-btn">
+                            <i class="fas fa-plus"></i> Add Student
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="select-all"></th>
+                                <th>User</th>
+                                <th>Enrolled Courses</th>
+                                <th>Phone</th>
+                                <th>Country</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-table">
+                            <!-- Student rows will be populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <button id="prev-page" disabled>Previous</button>
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button id="next-page">Next</button>
+                </div>
+            </div>
+
+            <!-- Categories Section -->
+            <div class="content-section" id="categories-section">
+                <div class="page-header">
+                    <h1 class="page-title">Categories Management</h1>
+                    <div class="page-actions">
+                        <button class="btn btn-primary" id="add-category-btn">
+                            <i class="fas fa-plus"></i> Add Category
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Category Name</th>
+                                <th>Description</th>
+                                <th>Courses</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categories-table">
+                            <!-- Categories will be populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Mock Test List Section -->
+            <div class="content-section" id="mock-test-list-section">
+                <div class="page-header">
+                    <h1 class="page-title">Mock Tests</h1>
+                    <div class="page-actions">
+                        <input type="text" placeholder="Search tests" class="search-input" id="test-search">
+                        <button class="btn btn-primary" id="add-test-btn">
+                            <i class="fas fa-plus"></i> Add Mock Test
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Test Name</th>
+                                <th>Category</th>
+                                <th>Questions</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mock-tests-table">
+                            <!-- Mock tests will be populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Add Mock Test Section -->
+            <div class="content-section" id="add-mock-test-section">
+                <div class="page-header">
+                    <h1 class="page-title">Add New Mock Test</h1>
+                </div>
+                <div class="card">
+                    <form id="mock-test-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="test-name">Test Name*</label>
+                                <input type="text" id="test-name" class="form-control" placeholder="Enter test name"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label for="test-category">Category*</label>
+                                <select id="test-category" class="form-control" required>
+                                    <option value="">Select Category</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="duration">Duration (minutes)*</label>
+                                <input type="number" id="duration" class="form-control" placeholder="60" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="total-questions">Total Questions*</label>
+                                <input type="number" id="total-questions" class="form-control" placeholder="50"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label for="passing-score">Passing Score (%)*</label>
+                                <input type="number" id="passing-score" class="form-control" placeholder="70" min="0"
+                                    max="100" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="difficulty">Difficulty Level*</label>
+                                <select id="difficulty" class="form-control" required>
+                                    <option value="">Select Difficulty</option>
+                                    <option value="easy">Easy</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="hard">Hard</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="description">Description</label>
+                                <textarea id="description" class="form-control"
+                                    placeholder="Enter test description"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Create Mock Test
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Enrollment Section -->
+            <div class="content-section" id="enrollment-section">
+                <div class="page-header">
+                    <h1 class="page-title">Enroll a Student</h1>
+                </div>
+                <div class="card">
+                    <form id="enrollment-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="user">Select Student*</label>
+                                <select id="user" class="form-control" required>
+                                    <option value="">Select a student</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="course">Course to Enroll*</label>
+                                <select id="course" class="form-control" required>
+                                    <option value="">Select a course</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="country">Country*</label>
+                                <select id="country" class="form-control" required>
+                                    <option value="">Select Country</option>
+                                    <option value="in">India</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State*</label>
+                                <select id="state" class="form-control" required>
+                                    <option value="">Select State</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="payment">Payment Method*</label>
+                                <select id="payment" class="form-control" required>
+                                    <option value="">Select Payment Method</option>
+                                    <option value="card">Credit/Debit Card</option>
+                                    <option value="upi">UPI</option>
+                                    <option value="bank">Bank Transfer</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone*</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="Phone number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address*</label>
+                                <input type="email" id="email" class="form-control" placeholder="Email Address"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Current Address*</label>
+                                <input type="text" id="address" class="form-control" placeholder="Current address"
+                                    required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="studentId">Student ID</label>
+                                <input type="text" id="studentId" class="form-control"
+                                    placeholder="Auto-generated or custom" readonly>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Enroll Student
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Course Management Section -->
+            <div class="content-section" id="course-management-section">
+                <div class="page-header">
+                    <h1 class="page-title">Course Management</h1>
+                    <div class="page-actions">
+                        <input type="text" placeholder="Search courses" class="search-input" id="course-search">
+                        <button class="btn btn-primary" id="add-course-btn">
+                            <i class="fas fa-plus"></i> Add Course
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Course Name</th>
+                                <th>Category</th>
+                                <th>Students</th>
+                                <th>Duration</th>
+                                <th>Price (₹)</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="courses-table">
+                            <!-- Courses will be populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- User Feedback Section -->
+            <div class="content-section" id="user-feedback-section">
+                <div class="page-header">
+                    <h1 class="page-title">User Feedback</h1>
+                    <div class="page-actions">
+                        <select class="status-filter" id="rating-filter">
+                            <option value="">All Ratings</option>
+                            <option value="5">5 Stars</option>
+                            <option value="4">4 Stars</option>
+                            <option value="3">3 Stars</option>
+                            <option value="2">2 Stars</option>
+                            <option value="1">1 Star</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Course</th>
+                                <th>Rating</th>
+                                <th>Feedback</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="feedback-table">
+                            <!-- Feedback will be populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div class="content-section" id="reports-section">
+                <div class="page-header">
+                    <h1 class="page-title">Reports</h1>
+                    <div class="page-actions">
+                        <select class="status-filter" id="report-period">
+                            <option value="week">This Week</option>
+                            <option value="month" selected>This Month</option>
+                            <option value="quarter">This Quarter</option>
+                            <option value="year">This Year</option>
+                        </select>
+                        <button class="btn btn-primary" id="export-report-btn">
+                            <i class="fas fa-download"></i> Export Report
+                        </button>
+                    </div>
+                </div>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3 id="total-revenue">₹45,67,800</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="total-enrollments">1,234</h3>
+                        <p>Total Enrollments</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="completion-rate">89%</h3>
+                        <p>Completion Rate</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="average-rating">4.8</h3>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Enrollments</th>
+                                <th>Revenue (₹)</th>
+                                <th>Completion Rate</th>
+                                <th>Average Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reports-table">
+                            <!-- Reports will be populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Admin Profile Section -->
+            <div class="content-section" id="admin-profile-section">
+                <div class="page-header">
+                    <h1 class="page-title">Admin Profile</h1>
+                </div>
+                <div class="card">
+                    <form id="admin-profile-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="admin-name">Full Name*</label>
+                                <input type="text" id="admin-name" class="form-control" value="Amit Sharma" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="admin-email">Email Address*</label>
+                                <input type="email" id="admin-email" class="form-control" value="admin@mocktute.com"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label for="admin-phone">Phone Number*</label>
+                                <input type="tel" id="admin-phone" class="form-control" value="+91 98765 43210"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label for="admin-role">Role*</label>
+                                <select id="admin-role" class="form-control" required>
+                                    <option value="super-admin" selected>Super Administrator</option>
+                                    <option value="admin">Administrator</option>
+                                    <option value="moderator">Moderator</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="admin-bio">Bio</label>
+                                <textarea id="admin-bio" class="form-control"
+                                    placeholder="Enter admin bio">Experienced administrator with 5+ years in educational technology management.</textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Update Profile
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div class="content-section" id="settings-section">
+                <div class="page-header">
+                    <h1 class="page-title">Settings</h1>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">General Settings</h2>
+                    </div>
+                    <form id="general-settings-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="site-name">Site Name*</label>
+                                <input type="text" id="site-name" class="form-control" value="MockTute" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="site-url">Site URL*</label>
+                                <input type="url" id="site-url" class="form-control" value="https://mocktute.com"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label for="timezone">Timezone*</label>
+                                <select id="timezone" class="form-control" required>
+                                    <option value="IST" selected>India Standard Time</option>
+                                    <option value="UTC">UTC</option>
+                                    <option value="EST">Eastern Standard Time</option>
+                                    <option value="PST">Pacific Standard Time</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="language">Default Language*</label>
+                                <select id="language" class="form-control" required>
+                                    <option value="en" selected>English</option>
+                                    <option value="hi">Hindi</option>
+                                    <option value="ta">Tamil</option>
+                                    <option value="te">Telugu</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="site-description">Site Description</label>
+                                <textarea id="site-description" class="form-control"
+                                    placeholder="Enter site description">MockTute - Your premier online learning platform for mock tests and skill development.</textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Settings
+                        </button>
+                    </form>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Email Settings</h2>
+                    </div>
+                    <form id="email-settings-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="smtp-host">SMTP Host</label>
+                                <input type="text" id="smtp-host" class="form-control" placeholder="smtp.example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="smtp-port">SMTP Port</label>
+                                <input type="number" id="smtp-port" class="form-control" placeholder="587">
+                            </div>
+                            <div class="form-group">
+                                <label for="smtp-username">SMTP Username</label>
+                                <input type="text" id="smtp-username" class="form-control"
+                                    placeholder="username@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="smtp-password">SMTP Password</label>
+                                <input type="password" id="smtp-password" class="form-control" placeholder="••••••••">
+                            </div>
+                            <div class="form-group">
+                                <label for="from-email">From Email</label>
+                                <input type="email" id="from-email" class="form-control"
+                                    placeholder="noreply@mocktute.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="from-name">From Name</label>
+                                <input type="text" id="from-name" class="form-control" placeholder="MockTute">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Email Settings
+                        </button>
+                    </form>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Security Settings</h2>
+                    </div>
+                    <form id="security-settings-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="session-timeout">Session Timeout (minutes)</label>
+                                <input type="number" id="session-timeout" class="form-control" value="30">
+                            </div>
+                            <div class="form-group">
+                                <label for="max-login-attempts">Max Login Attempts</label>
+                                <input type="number" id="max-login-attempts" class="form-control" value="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="password-min-length">Minimum Password Length</label>
+                                <input type="number" id="password-min-length" class="form-control" value="8">
+                            </div>
+                            <div class="form-group">
+                                <label for="two-factor">Two-Factor Authentication</label>
+                                <select id="two-factor" class="form-control">
+                                    <option value="disabled">Disabled</option>
+                                    <option value="optional">Optional</option>
+                                    <option value="required" selected>Required</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Security Settings
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal" id="add-student-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Student</h3>
+                <button class="modal-close" id="close-student-modal">&times;</button>
+            </div>
+            <form id="add-student-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="student-name">Full Name*</label>
+                        <input type="text" id="student-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-email">Email*</label>
+                        <input type="email" id="student-email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-phone">Phone*</label>
+                        <input type="tel" id="student-phone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-country">Country*</label>
+                        <select id="student-country" class="form-control" required>
+                            <option value="">Select Country</option>
+                            <option value="in">India</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Add Student
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="add-category-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Category</h3>
+                <button class="modal-close" id="close-category-modal">&times;</button>
+            </div>
+            <form id="add-category-form">
+                <div class="form-group">
+                    <label for="category-name">Category Name*</label>
+                    <input type="text" id="category-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="category-description">Description*</label>
+                    <textarea id="category-description" class="form-control" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Add Category
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="add-course-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Course</h3>
+                <button class="modal-close" id="close-course-modal">&times;</button>
+            </div>
+            <form id="add-course-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="course-name">Course Name*</label>
+                        <input type="text" id="course-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="course-category">Category*</label>
+                        <select id="course-category" class="form-control" required>
+                            <option value="">Select Category</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="course-duration">Duration*</label>
+                        <input type="text" id="course-duration" class="form-control" placeholder="e.g., 8 weeks"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="course-price">Price (₹)*</label>
+                        <input type="number" id="course-price" class="form-control" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="course-description">Description*</label>
+                        <textarea id="course-description" class="form-control" required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Add Course
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Application State
+        const AppState = {
+            students: [],
+            categories: [],
+            courses: [],
+            mockTests: [],
+            feedback: [],
+            currentPage: 1,
+            itemsPerPage: 10
+        };
+
+        // Initialize sample data
+        function initializeSampleData() {
+            AppState.students = [
+                {
+                    id: 1,
+                    name: 'Rahul Verma',
+                    email: 'rahul.verma@example.com',
+                    phone: '+91 98765 43210',
+                    country: 'India',
+                    course: 'Python',
+                    payment: 'due',
+                    status: 'active',
+                    avatar: 'RV',
+                    color: 'linear-gradient(135deg, #8a2be2, #6a0dad)'
+                },
+                {
+                    id: 2,
+                    name: 'Priya Sharma',
+                    email: 'priya.sharma@example.com',
+                    phone: '+91 87654 32109',
+                    country: 'India',
+                    course: 'OLevel',
+                    payment: 'paid',
+                    status: 'active',
+                    avatar: 'PS',
+                    color: 'linear-gradient(135deg, #10b981, #059669)'
+                },
+                {
+                    id: 3,
+                    name: 'Vikram Singh',
+                    email: 'vikram.singh@example.com',
+                    phone: '+91 76543 21098',
+                    country: 'India',
+                    course: 'CCC',
+                    payment: 'paid',
+                    status: 'active',
+                    avatar: 'VS',
+                    color: 'linear-gradient(135deg, #06b6d4, #0891b2)'
+                },
+                {
+                    id: 4,
+                    name: 'Anjali Patel',
+                    email: 'anjali.patel@example.com',
+                    phone: '+91 65432 10987',
+                    country: 'India',
+                    course: 'Tally',
+                    payment: 'cancelled',
+                    status: 'suspended',
+                    avatar: 'AP',
+                    color: 'linear-gradient(135deg, #ef4444, #dc2626)'
+                },
+                {
+                    id: 5,
+                    name: 'Rohit Kumar',
+                    email: 'rohit.kumar@example.com',
+                    phone: '+91 54321 09876',
+                    country: 'India',
+                    course: 'Web Designing',
+                    payment: 'paid',
+                    status: 'active',
+                    avatar: 'RK',
+                    color: 'linear-gradient(135deg, #f59e0b, #d97706)'
+                }
+            ];
+
+            AppState.categories = [
+                { id: 1, name: 'Computer Literacy', description: 'Basic computer skills and certifications', courses: 3, status: 'active' },
+                { id: 2, name: 'Programming', description: 'Programming and software development courses', courses: 2, status: 'active' },
+                { id: 3, name: 'Accounting', description: 'Accounting and financial software courses', courses: 1, status: 'active' }
+            ];
+
+            AppState.courses = [
+                { id: 1, name: 'CCC', category: 'Computer Literacy', students: 200, duration: '6 weeks', price: 5000, status: 'active' },
+                { id: 2, name: 'ADCA', category: 'Computer Literacy', students: 150, duration: '8 weeks', price: 8000, status: 'active' },
+                { id: 3, name: 'Tally', category: 'Accounting', students: 120, duration: '6 weeks', price: 6000, status: 'active' },
+                { id: 4, name: 'OLevel', category: 'Computer Literacy', students: 180, duration: '12 weeks', price: 10000, status: 'active' },
+                { id: 5, name: 'Web Designing', category: 'Programming', students: 100, duration: '10 weeks', price: 9000, status: 'active' },
+                { id: 6, name: 'Python', category: 'Programming', students: 90, duration: '8 weeks', price: 8500, status: 'active' }
+            ];
+
+            AppState.mockTests = [
+                { id: 1, name: 'CCC', category: 'Computer Literacy', questions: 50, duration: 60, status: 'active' },
+                { id: 2, name: 'ADCA', category: 'Computer Literacy', questions: 40, duration: 50, status: 'active' },
+                { id: 3, name: 'Tally', category: 'Accounting', questions: 30, duration: 45, status: 'active' },
+                { id: 4, name: 'OLevel', category: 'Computer Literacy', questions: 60, duration: 90, status: 'active' },
+                { id: 5, name: 'Web Designing', category: 'Programming', questions: 45, duration: 60, status: 'active' },
+                { id: 6, name: 'Python', category: 'Programming', questions: 50, duration: 75, status: 'active' }
+            ];
+
+            AppState.feedback = [
+                { id: 1, student: 'Rahul Verma', course: 'Python', rating: 5, feedback: 'Excellent course content and instructor', date: '2 days ago' },
+                { id: 2, student: 'Priya Sharma', course: 'OLevel', rating: 4, feedback: 'Great practical examples', date: '1 week ago' },
+                { id: 3, student: 'Vikram Singh', course: 'CCC', rating: 5, feedback: 'Very comprehensive and well structured', date: '3 days ago' },
+                { id: 4, student: 'Anjali Patel', course: 'Tally', rating: 4, feedback: 'Good content but could use more examples', date: '5 days ago' }
+            ];
+        }
+
+        // DOM elements
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const mockTestToggle = document.getElementById('mock-test-toggle');
+        const mockTestMenu = document.getElementById('mock-test-menu');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const searchInput = document.getElementById('search-input');
+        const logoutLink = document.getElementById('logout-link');
+
+        // Utility Functions
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+
+            let iconClass = 'fa-info-circle';
+            if (type === 'success') iconClass = 'fa-check-circle';
+            if (type === 'error') iconClass = 'fa-exclamation-circle';
+
+            notification.innerHTML = `
+                <div class="icon"><i class="fas ${iconClass}"></i></div>
+                <div>${message}</div>
+            `;
+
+            document.body.appendChild(notification);
+            setTimeout(() => notification.classList.add('show'), 100);
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => document.body.removeChild(notification), 300);
+            }, 3000);
+        }
+
+        function generateId() {
+            return Date.now() + Math.random().toString(36).substr(2, 9);
+        }
+
+        function formatDate(date) {
+            return new Date(date).toLocaleDateString();
+        }
+
+        function getInitials(name) {
+            return name.split(' ').map(n => n[0]).join('').toUpperCase();
+        }
+
+        function getRandomColor() {
+            const colors = [
+                'linear-gradient(135deg, #8a2be2, #6a0dad)',
+                'linear-gradient(135deg, #10b981, #059669)',
+                'linear-gradient(135deg, #06b6d4, #0891b2)',
+                'linear-gradient(135deg, #ef4444, #dc2626)',
+                'linear-gradient(135deg, #f59e0b, #d97706)',
+                'linear-gradient(135deg, #3b82f6, #1d4ed8)'
+            ];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // Navigation Functions
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+        }
+
+        function updateActiveNavItem(clickedItem) {
+            document.querySelectorAll('.nav-links a, .nav-links .dropdown-toggle, .dropdown-menu a').forEach(item => {
+                item.classList.remove('active');
+            });
+            clickedItem.classList.add('active');
+            if (clickedItem.parentElement.classList.contains('dropdown-menu')) {
+                document.getElementById('mock-test-toggle').classList.add('active');
+            }
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Table Rendering Functions
+        function renderStudentsTable(students = AppState.students) {
+            const tbody = document.getElementById('students-table');
+            tbody.innerHTML = '';
+
+            const startIndex = (AppState.currentPage - 1) * AppState.itemsPerPage;
+            const paginatedStudents = students.slice(startIndex, startIndex + AppState.itemsPerPage);
+
+            paginatedStudents.forEach(student => {
+                const paymentClass = `payment-${student.payment}`;
+                const statusBadge = getStatusBadge(student.status);
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td><input type="checkbox" data-id="${student.id}"></td>
+                        <td>
+                            <div class="user-info">
+                                <div class="user-avatar" style="background: ${student.color};">${student.avatar}</div>
+                                <div class="user-details">
+                                    <h4>${student.name}</h4>
+                                    <p>${student.email}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="course-info">
+                                <h4>${student.course}</h4>
+                                <a href="#" class="view-more">View More</a>
+                            </div>
+                        </td>
+                        <td>${student.phone}</td>
+                        <td>${student.country}</td>
+                        <td>
+                            <div class="payment-status ${paymentClass}">
+                                <div class="payment-dot"></div>
+                                ${student.payment.charAt(0).toUpperCase() + student.payment.slice(1)}
+                            </div>
+                        </td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <div class="actions">
+                                <button class="action-btn view" onclick="viewStudent(${student.id})"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit" onclick="editStudent(${student.id})"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn delete" onclick="deleteStudent(${student.id})"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            updatePagination(students.length);
+        }
+
+        function renderCategoriesTable() {
+            const tbody = document.getElementById('categories-table');
+            tbody.innerHTML = '';
+
+            AppState.categories.forEach(category => {
+                const statusBadge = getStatusBadge(category.status);
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${category.name}</td>
+                        <td>${category.description}</td>
+                        <td>${category.courses}</td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <div class="actions">
+                                <button class="action-btn view" onclick="viewCategory(${category.id})"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit" onclick="editCategory(${category.id})"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn delete" onclick="deleteCategory(${category.id})"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function renderMockTestsTable(tests = AppState.mockTests) {
+            const tbody = document.getElementById('mock-tests-table');
+            tbody.innerHTML = '';
+
+            tests.forEach(test => {
+                const statusBadge = getStatusBadge(test.status);
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${test.name}</td>
+                        <td>${test.category}</td>
+                        <td>${test.questions}</td>
+                        <td>${test.duration} mins</td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <div class="actions">
+                                <button class="action-btn view" onclick="viewMockTest(${test.id})"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit" onclick="editMockTest(${test.id})"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn delete" onclick="deleteMockTest(${test.id})"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function renderCoursesTable(courses = AppState.courses) {
+            const tbody = document.getElementById('courses-table');
+            tbody.innerHTML = '';
+
+            courses.forEach(course => {
+                const statusBadge = getStatusBadge(course.status);
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${course.name}</td>
+                        <td>${course.category}</td>
+                        <td>${course.students}</td>
+                        <td>${course.duration}</td>
+                        <td>₹${course.price.toLocaleString('en-IN')}</td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <div class="actions">
+                                <button class="action-btn view" onclick="viewCourse(${course.id})"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit" onclick="editCourse(${course.id})"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn delete" onclick="deleteCourse(${course.id})"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function renderFeedbackTable(feedback = AppState.feedback) {
+            const tbody = document.getElementById('feedback-table');
+            tbody.innerHTML = '';
+
+            feedback.forEach(fb => {
+                const stars = '⭐'.repeat(fb.rating);
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <div class="user-avatar" style="background: ${getRandomColor()};">${getInitials(fb.student)}</div>
+                                <div class="user-details">
+                                    <h4>${fb.student}</h4>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${fb.course}</td>
+                        <td>${stars}</td>
+                        <td>${fb.feedback}</td>
+                        <td>${fb.date}</td>
+                        <td>
+                            <div class="actions">
+                                <button class="action-btn view" onclick="viewFeedback(${fb.id})"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn delete" onclick="deleteFeedback(${fb.id})"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function renderReportsTable() {
+            const tbody = document.getElementById('reports-table');
+            tbody.innerHTML = '';
+
+            AppState.courses.forEach(course => {
+                const revenue = course.students * course.price;
+                const completionRate = Math.floor(Math.random() * 20) + 80;
+                const rating = (Math.random() * 1 + 4).toFixed(1);
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${course.name}</td>
+                        <td>${course.students}</td>
+                        <td>₹${revenue.toLocaleString('en-IN')}</td>
+                        <td>${completionRate}%</td>
+                        <td>${rating}</td>
+                    </tr>
+                `;
+            });
+
+            // Update report stats
+            const totalRevenue = AppState.courses.reduce((sum, course) => sum + (course.students * course.price), 0);
+            const totalEnrollments = AppState.courses.reduce((sum, course) => sum + course.students, 0);
+            const averageRating = (AppState.feedback.reduce((sum, fb) => sum + fb.rating, 0) / AppState.feedback.length).toFixed(1);
+
+            document.getElementById('total-revenue').textContent = `₹${totalRevenue.toLocaleString('en-IN')}`;
+            document.getElementById('total-enrollments').textContent = totalEnrollments;
+            document.getElementById('average-rating').textContent = averageRating;
+        }
+
+        function getStatusBadge(status) {
+            const badges = {
+                'active': '<span class="badge badge-success">Active</span>',
+                'inactive': '<span class="badge badge-inactive">Inactive</span>',
+                'suspended': '<span class="badge badge-danger">Suspended</span>',
+                'draft': '<span class="badge badge-warning">Draft</span>'
+            };
+            return badges[status] || '<span class="badge badge-inactive">Unknown</span>';
+        }
+
+        // Populate dropdown functions
+        function populateDropdowns() {
+            const categorySelects = ['test-category', 'course-category'];
+            categorySelects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                if (select) {
+                    select.innerHTML = '<option value="">Select Category</option>';
+                    AppState.categories.forEach(category => {
+                        select.innerHTML += `<option value="${category.name}">${category.name}</option>`;
+                    });
+                }
+            });
+
+            const userSelect = document.getElementById('user');
+            if (userSelect) {
+                userSelect.innerHTML = '<option value="">Select a student</option>';
+                AppState.students.forEach(student => {
+                    userSelect.innerHTML += `<option value="${student.id}">${student.name}</option>`;
+                });
+            }
+
+            const courseSelect = document.getElementById('course');
+            if (courseSelect) {
+                courseSelect.innerHTML = '<option value="">Select a course</option>';
+                AppState.courses.forEach(course => {
+                    courseSelect.innerHTML += `<option value="${course.id}">${course.name}</option>`;
+                });
+            }
+
+            const countrySelect = document.getElementById('country');
+            const stateSelect = document.getElementById('state');
+            if (countrySelect && stateSelect) {
+                const states = {
+                    in: ['Maharashtra', 'Delhi', 'Karnataka', 'Tamil Nadu', 'Uttar Pradesh', 'Gujarat']
+                };
+
+                countrySelect.addEventListener('change', (e) => {
+                    const country = e.target.value;
+                    stateSelect.innerHTML = '<option value="">Select State</option>';
+                    if (states[country]) {
+                        states[country].forEach(state => {
+                            stateSelect.innerHTML += `<option value="${state}">${state}</option>`;
+                        });
+                    }
+                });
+            }
+        }
+
+        // Pagination Functions
+        function updatePagination(totalItems) {
+            const totalPages = Math.ceil(totalItems / AppState.itemsPerPage);
+            const pagination = document.querySelector('.pagination');
+            pagination.innerHTML = `
+        <button id="prev-page" ${AppState.currentPage === 1 ? 'disabled' : ''}>Previous</button>
+    `;
+
+            for (let i = 1; i <= totalPages; i++) {
+                pagination.innerHTML += `
+            <button class="${i === AppState.currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>
+        `;
+            }
+
+            pagination.innerHTML += `
+        <button id="next-page" ${AppState.currentPage === totalPages ? 'disabled' : ''}>Next</button>
+    `;
+
+            document.getElementById('prev-page').addEventListener('click', () => {
+                if (AppState.currentPage > 1) {
+                    AppState.currentPage--;
+                    renderStudentsTable();
+                }
+            });
+
+            document.getElementById('next-page').addEventListener('click', () => {
+                if (AppState.currentPage < totalPages) {
+                    AppState.currentPage++;
+                    renderStudentsTable();
+                }
+            });
+        }
+
+        // Example goToPage function if not already defined
+        function goToPage(page) {
+            AppState.currentPage = page;
+            renderStudentsTable();
+        }
+
+
+        function goToPage(page) {
+            AppState.currentPage = page;
+            renderStudentsTable();
+        }
+
+        // CRUD Operations
+        function addStudent(student) {
+            const newStudent = {
+                id: generateId(),
+                avatar: getInitials(student.name),
+                color: getRandomColor(),
+                ...student
+            };
+            AppState.students.push(newStudent);
+            renderStudentsTable();
+            showNotification('Student added successfully', 'success');
+        }
+
+        function editStudent(id) {
+            const student = AppState.students.find(s => s.id === id);
+            if (student) {
+                openModal('add-student-modal');
+                document.getElementById('student-name').value = student.name;
+                document.getElementById('student-email').value = student.email;
+                document.getElementById('student-phone').value = student.phone;
+                document.getElementById('student-country').value = student.country;
+
+                const form = document.getElementById('add-student-form');
+                form.onsubmit = (e) => {
+                    e.preventDefault();
+                    student.name = document.getElementById('student-name').value;
+                    student.email = document.getElementById('student-email').value;
+                    student.phone = document.getElementById('student-phone').value;
+                    student.country = document.getElementById('student-country').value;
+                    student.avatar = getInitials(student.name);
+                    renderStudentsTable();
+                    closeModal('add-student-modal');
+                    showNotification('Student updated successfully', 'success');
+                };
+            }
+        }
+
+        function deleteStudent(id) {
+            if (confirm('Are you sure you want to delete this student?')) {
+                AppState.students = AppState.students.filter(s => s.id !== id);
+                renderStudentsTable();
+                showNotification('Student deleted successfully', 'success');
+            }
+        }
+
+        function viewStudent(id) {
+            const student = AppState.students.find(s => s.id === id);
+            if (student) {
+                showNotification(`Viewing ${student.name}'s details`, 'info');
+                // Implement view logic here (e.g., show detailed modal)
+            }
+        }
+
+        function addCategory(category) {
+            const newCategory = {
+                id: generateId(),
+                courses: 0,
+                status: 'active',
+                ...category
+            };
+            AppState.categories.push(newCategory);
+            renderCategoriesTable();
+            populateDropdowns();
+            showNotification('Category added successfully', 'success');
+        }
+
+        function editCategory(id) {
+            const category = AppState.categories.find(c => c.id === id);
+            if (category) {
+                openModal('add-category-modal');
+                document.getElementById('category-name').value = category.name;
+                document.getElementById('category-description').value = category.description;
+
+                const form = document.getElementById('add-category-form');
+                form.onsubmit = (e) => {
+                    e.preventDefault();
+                    category.name = document.getElementById('category-name').value;
+                    category.description = document.getElementById('category-description').value;
+                    renderCategoriesTable();
+                    populateDropdowns();
+                    closeModal('add-category-modal');
+                    showNotification('Category updated successfully', 'success');
+                };
+            }
+        }
+
+        function deleteCategory(id) {
+            if (confirm('Are you sure you want to delete this category?')) {
+                AppState.categories = AppState.categories.filter(c => c.id !== id);
+                renderCategoriesTable();
+                populateDropdowns();
+                showNotification('Category deleted successfully', 'success');
+            }
+        }
+
+        function viewCategory(id) {
+            const category = AppState.categories.find(c => c.id === id);
+            if (category) {
+                showNotification(`Viewing ${category.name} details`, 'info');
+                // Implement view logic here
+            }
+        }
+
+        function addCourse(course) {
+            const newCourse = {
+                id: generateId(),
+                students: 0,
+                status: 'active',
+                ...course
+            };
+            AppState.courses.push(newCourse);
+            renderCoursesTable();
+            populateDropdowns();
+            showNotification('Course added successfully', 'success');
+        }
+
+        function editCourse(id) {
+            const course = AppState.courses.find(c => c.id === id);
+            if (course) {
+                openModal('add-course-modal');
+                document.getElementById('course-name').value = course.name;
+                document.getElementById('course-category').value = course.category;
+                document.getElementById('course-duration').value = course.duration;
+                document.getElementById('course-price').value = course.price;
+                document.getElementById('course-description').value = course.description || '';
+
+                const form = document.getElementById('add-course-form');
+                form.onsubmit = (e) => {
+                    e.preventDefault();
+                    course.name = document.getElementById('course-name').value;
+                    course.category = document.getElementById('course-category').value;
+                    course.duration = document.getElementById('course-duration').value;
+                    course.price = parseFloat(document.getElementById('course-price').value);
+                    course.description = document.getElementById('course-description').value;
+                    renderCoursesTable();
+                    populateDropdowns();
+                    closeModal('add-course-modal');
+                    showNotification('Course updated successfully', 'success');
+                };
+            }
+        }
+
+        function deleteCourse(id) {
+            if (confirm('Are you sure you want to delete this course?')) {
+                AppState.courses = AppState.courses.filter(c => c.id !== id);
+                renderCoursesTable();
+                populateDropdowns();
+                showNotification('Course deleted successfully', 'success');
+            }
+        }
+
+        function viewCourse(id) {
+            const course = AppState.courses.find(c => c.id === id);
+            if (course) {
+                showNotification(`Viewing ${course.name} details`, 'info');
+                // Implement view logic here
+            }
+        }
+
+        function addMockTest(test) {
+            const newTest = {
+                id: generateId(),
+                status: 'active',
+                ...test
+            };
+            AppState.mockTests.push(newTest);
+            renderMockTestsTable();
+            showNotification('Mock test added successfully', 'success');
+        }
+
+        function editMockTest(id) {
+            const test = AppState.mockTests.find(t => t.id === id);
+            if (test) {
+                showSection('add-mock-test-section');
+                document.getElementById('test-name').value = test.name;
+                document.getElementById('test-category').value = test.category;
+                document.getElementById('duration').value = test.duration;
+                document.getElementById('total-questions').value = test.questions;
+                document.getElementById('passing-score').value = test.passingScore || 70;
+                document.getElementById('difficulty').value = test.difficulty || 'medium';
+                document.getElementById('description').value = test.description || '';
+
+                const form = document.getElementById('mock-test-form');
+                form.onsubmit = (e) => {
+                    e.preventDefault();
+                    test.name = document.getElementById('test-name').value;
+                    test.category = document.getElementById('test-category').value;
+                    test.duration = parseInt(document.getElementById('duration').value);
+                    test.questions = parseInt(document.getElementById('total-questions').value);
+                    test.passingScore = parseInt(document.getElementById('passing-score').value);
+                    test.difficulty = document.getElementById('difficulty').value;
+                    test.description = document.getElementById('description').value;
+                    renderMockTestsTable();
+                    showSection('mock-test-list-section');
+                    showNotification('Mock test updated successfully', 'success');
+                };
+            }
+        }
+
+        function deleteMockTest(id) {
+            if (confirm('Are you sure you want to delete this mock test?')) {
+                AppState.mockTests = AppState.mockTests.filter(t => t.id !== id);
+                renderMockTestsTable();
+                showNotification('Mock test deleted successfully', 'success');
+            }
+        }
+
+        function viewMockTest(id) {
+            const test = AppState.mockTests.find(t => t.id === id);
+            if (test) {
+                showNotification(`Viewing ${test.name} details`, 'info');
+                // Implement view logic here
+            }
+        }
+
+        function deleteFeedback(id) {
+            if (confirm('Are you sure you want to delete this feedback?')) {
+                AppState.feedback = AppState.feedback.filter(f => f.id !== id);
+                renderFeedbackTable();
+                showNotification('Feedback deleted successfully', 'success');
+            }
+        }
+
+        function viewFeedback(id) {
+            const feedback = AppState.feedback.find(f => f.id === id);
+            if (feedback) {
+                showNotification(`Viewing ${feedback.student}'s feedback for ${feedback.course}`, 'info');
+                // Implement view logic here
+            }
+        }
+
+        // Event Listeners
+        function setupEventListeners() {
+            // Mobile menu toggle
+            mobileToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+            });
+
+            // Mock test dropdown
+            mockTestToggle.addEventListener('click', () => {
+                mockTestMenu.classList.toggle('active');
+            });
+
+            // Navigation links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const sectionId = link.id.replace('-link', '-section');
+                    showSection(sectionId);
+                    updateActiveNavItem(link);
+                    if (sectionId === 'students-section') {
+                        renderStudentsTable();
+                    } else if (sectionId === 'categories-section') {
+                        renderCategoriesTable();
+                    } else if (sectionId === 'mock-test-list-section') {
+                        renderMockTestsTable();
+                    } else if (sectionId === 'course-management-section') {
+                        renderCoursesTable();
+                    } else if (sectionId === 'user-feedback-section') {
+                        renderFeedbackTable();
+                    } else if (sectionId === 'reports-section') {
+                        renderReportsTable();
+                    }
+                });
+            });
+
+            // Modal close buttons
+            document.querySelectorAll('.modal-close').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const modalId = btn.id.replace('close-', 'add-');
+                    closeModal(modalId);
+                });
+            });
+
+            // Add student modal
+            document.getElementById('add-student-btn').addEventListener('click', () => {
+                openModal('add-student-modal');
+                const form = document.getElementById('add-student-form');
+                form.reset();
+                form.onsubmit = (e) => {
+                    e.preventDefault();
+                    const student = {
+                        name: document.getElementById('student-name').value,
+                        email: document.getElementById('student-email').value,
+                        phone: document.getElementById('student-phone').value,
+                        country: document.getElementById('student-country').value,
+                        course: 'Not Enrolled',
+                        payment: 'due',
+                        status: 'active'
+                    };
+                    addStudent(student);
+                    closeModal('add-student-modal');
+                };
+            });
+
+            // Add category modal
+            document.getElementById('add-category-btn').addEventListener('click', () => {
+                openModal('add-category-modal');
+                const form = document.getElementById('add-category-form');
+                form.reset();
+                form.onsubmit = (e) => {
+                    e.preventDefault();
+                    const category = {
+                        name: document.getElementById('category-name').value,
+                        description: document.getElementById('category-description').value
+                    };
+                    addCategory(category);
+                    closeModal('add-category-modal');
+                };
+            });
+
+            // Add course modal
+            document.getElementById('add-course-btn').addEventListener('click', () => {
+                openModal('add-course-modal');
+                const form = document.getElementById('add-course-form');
+                form.reset();
+                form.onsubmit = (e) => {
+                    e.preventDefault();
+                    const course = {
+                        name: document.getElementById('course-name').value,
+                        category: document.getElementById('course-category').value,
+                        duration: document.getElementById('course-duration').value,
+                        price: parseFloat(document.getElementById('course-price').value),
+                        description: document.getElementById('course-description').value
+                    };
+                    addCourse(course);
+                    closeModal('add-course-modal');
+                };
+            });
+
+            // Add mock test button
+            document.getElementById('add-test-btn').addEventListener('click', () => {
+                showSection('add-mock-test-section');
+                const form = document.getElementById('mock-test-form');
+                form.reset();
+            });
+
+            // Mock test form
+            document.getElementById('mock-test-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const test = {
+                    name: document.getElementById('test-name').value,
+                    category: document.getElementById('test-category').value,
+                    duration: parseInt(document.getElementById('duration').value),
+                    questions: parseInt(document.getElementById('total-questions').value),
+                    passingScore: parseInt(document.getElementById('passing-score').value),
+                    difficulty: document.getElementById('difficulty').value,
+                    description: document.getElementById('description').value
+                };
+                addMockTest(test);
+                showSection('mock-test-list-section');
+                document.getElementById('mock-test-form').reset();
+            });
+
+            // Enrollment form
+            document.getElementById('enrollment-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const enrollment = {
+                    studentId: document.getElementById('user').value,
+                    courseId: document.getElementById('course').value,
+                    country: document.getElementById('country').value,
+                    state: document.getElementById('state').value,
+                    paymentMethod: document.getElementById('payment').value,
+                    phone: document.getElementById('phone').value,
+                    email: document.getElementById('email').value,
+                    address: document.getElementById('address').value
+                };
+                showNotification('Student enrolled successfully', 'success');
+                document.getElementById('enrollment-form').reset();
+                // Implement enrollment logic here
+            });
+
+            // Search functionality
+            document.getElementById('student-search').addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const filteredStudents = AppState.students.filter(student =>
+                    student.name.toLowerCase().includes(searchTerm) ||
+                    student.email.toLowerCase().includes(searchTerm)
+                );
+                AppState.currentPage = 1;
+                renderStudentsTable(filteredStudents);
+            });
+
+            document.getElementById('test-search').addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const filteredTests = AppState.mockTests.filter(test =>
+                    test.name.toLowerCase().includes(searchTerm) ||
+                    test.category.toLowerCase().includes(searchTerm)
+                );
+                renderMockTestsTable(filteredTests);
+            });
+
+            document.getElementById('course-search').addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const filteredCourses = AppState.courses.filter(course =>
+                    course.name.toLowerCase().includes(searchTerm) ||
+                    course.category.toLowerCase().includes(searchTerm)
+                );
+                renderCoursesTable(filteredCourses);
+            });
+
+            // Status and rating filters
+            document.getElementById('status-filter').addEventListener('change', (e) => {
+                const status = e.target.value;
+                const filteredStudents = status
+                    ? AppState.students.filter(student => student.status === status)
+                    : AppState.students;
+                AppState.currentPage = 1;
+                renderStudentsTable(filteredStudents);
+            });
+
+            document.getElementById('rating-filter').addEventListener('change', (e) => {
+                const rating = e.target.value;
+                const filteredFeedback = rating
+                    ? AppState.feedback.filter(fb => fb.rating === parseInt(rating))
+                    : AppState.feedback;
+                renderFeedbackTable(filteredFeedback);
+            });
+
+            // Report period filter
+            document.getElementById('report-period').addEventListener('change', () => {
+                renderReportsTable();
+            });
+
+            // Logout
+            logoutLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                showNotification('Logged out successfully', 'success');
+                // Implement logout logic here
+            });
+
+            // Profile update
+            document.getElementById('admin-profile-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                showNotification('Profile updated successfully', 'success');
+            });
+
+            // Settings forms
+            document.getElementById('general-settings-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                showNotification('General settings saved successfully', 'success');
+            });
+
+            document.getElementById('email-settings-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                showNotification('Email settings saved successfully', 'success');
+            });
+
+            document.getElementById('security-settings-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                showNotification('Security settings saved successfully', 'success');
+            });
+
+            // Select all checkbox
+            document.getElementById('select-all').addEventListener('change', (e) => {
+                document.querySelectorAll('#students-table input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.checked = e.target.checked;
+                });
+            });
+        }
+
+        // Initialize
+        function init() {
+            initializeSampleData();
+            populateDropdowns();
+            renderStudentsTable();
+            renderCategoriesTable();
+            renderMockTestsTable();
+            renderCoursesTable();
+            renderFeedbackTable();
+            renderReportsTable();
+            setupEventListeners();
+
+            // Update dashboard stats
+            document.getElementById('total-students').textContent = AppState.students.length;
+            document.getElementById('active-courses').textContent = AppState.courses.length;
+            document.getElementById('mock-tests').textContent = AppState.mockTests.length;
+        }
+
+        // Start the application
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>

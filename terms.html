@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MockTute - Terms of Service</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e7f1 100%);
+            padding: 0;
+        }
+
+        .header-container {
+            width: 100%;
+            background: white;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 20px;
+            background: white;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .book-logo {
+            position: relative;
+            width: 40px;
+            height: 32px;
+            background: linear-gradient(135deg, #8a2be2, #6a0dad);
+            border-radius: 5px;
+            transform: perspective(200px) rotateY(-10deg);
+            box-shadow: 2px 2px 10px rgba(138, 43, 226, 0.2);
+            overflow: hidden;
+        }
+
+        .book-logo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 1px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-50%);
+        }
+
+        .exclamation {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: 900;
+            font-size: 16px;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: #6a0dad;
+            letter-spacing: -0.5px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .terms-banner {
+            width: 100%;
+            background-color: #71006A;
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .terms-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .terms-content h2 {
+            font-size: 24px;
+            color: #6a0dad;
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+
+        .terms-content p {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .terms-content strong {
+            font-weight: 600;
+        }
+
+        .terms-content ul {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        .terms-content ul li {
+            margin-bottom: 10px;
+        }
+
+        .download-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #8a2be2, #6a0dad);
+            border: none;
+            color: white;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: fit-content;
+        }
+
+        .download-btn:hover {
+            box-shadow: 0 6px 20px rgba(138, 43, 226, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .footer-section {
+            background: #FEF6F5;
+            color: #000000;
+            padding: 40px 20px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .footer-logo i {
+            font-size: 24px;
+            color: #8B00C9;
+        }
+
+        .footer-logo span {
+            font-size: 20px;
+            font-weight: bold;
+            color: #8B00C9;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #000000;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            font-size: 18px;
+            color: #000000;
+            transition: color 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: #000000;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #000000;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            text-decoration: none;
+            color: #000000;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: #000000;
+        }
+
+        .footer-contact p {
+            font-size: 13px;
+            color: #000000;
+            margin-bottom: 5px;
+        }
+
+        .footer-contact p a {
+            color: #000000 !important;
+            text-decoration: none;
+        }
+
+        .footer-contact p a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 15px 0;
+            border-top: 1px solid rgba(189, 20, 255, 0.281);
+            margin-top: 20px;
+            font-size: 12px;
+            color: #000000;
+        }
+
+        .footer-bottom a {
+            color: #000000;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .footer-bottom a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 12px 15px;
+            }
+
+            .book-logo {
+                width: 35px;
+                height: 28px;
+            }
+
+            .logo-text {
+                font-size: 18px;
+            }
+
+            .terms-banner {
+                font-size: 24px;
+                padding: 20px 15px;
+            }
+
+            .terms-content {
+                padding: 15px;
+            }
+
+            .terms-content h2 {
+                font-size: 20px;
+                margin-top: 15px;
+            }
+
+            .terms-content p {
+                font-size: 12px;
+            }
+
+            .terms-content ul {
+                font-size: 12px;
+                padding-left: 15px;
+            }
+
+            .download-btn {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+
+            .footer-section {
+                padding: 30px 15px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .footer-brand,
+            .footer-column {
+                min-width: 100%;
+            }
+
+            .footer-logo i {
+                font-size: 20px;
+            }
+
+            .footer-logo span {
+                font-size: 16px;
+            }
+
+            .footer-social a {
+                font-size: 16px;
+            }
+
+            .footer-column h3 {
+                font-size: 16px;
+            }
+
+            .footer-column ul li a {
+                font-size: 12px;
+            }
+
+            .footer-contact p {
+                font-size: 12px;
+            }
+
+            .footer-bottom {
+                font-size: 10px;
+                padding: 10px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header-container">
+        <header class="header">
+            <div class="logo-container">
+                <div class="book-logo">
+                    <div class="exclamation">!</div>
+                </div>
+                <div class="logo-text">MockTute</div>
+            </div>
+        </header>
+    </div>
+
+    <div class="terms-banner">Terms of Service</div>
+
+    <div class="terms-content">
+        <h2>Terms of Service</h2>
+        <p><strong>Effective Date: 12/08/2025</strong></p>
+        <p><strong>Platform: Mock Tute (<a href="https://mocktute.com">https://mocktute.com</a>)</strong></p>
+        <p><strong>Contact Email: mocktute6@gmail.com</strong></p>
+        <p>By accessing or using the Mock Tute website and services, you agree to be bound by the following Terms of
+            Service. These terms apply to all users of the site, including students, contributors, and visitors.</p>
+        <p>If you do not agree to these terms, please do not use our services.</p>
+
+        <h2>SECTION 1 – ELIGIBILITY</h2>
+        <p>By using this site, you confirm that:</p>
+        <ul>
+            <li>You are at least the age of majority in your region.</li>
+            <li>If you are underage, you have permission from a parent or guardian.</li>
+            <li>You will not misuse the platform or violate any laws.</li>
+        </ul>
+
+        <h2>SECTION 2 – GENERAL CONDITIONS</h2>
+        <p>We reserve the right to:</p>
+        <ul>
+            <li>Refuse service to anyone at any time for any reason.</li>
+            <li>Monitor activity and ensure fair usage of mock tests.</li>
+        </ul>
+        <p>You agree not to copy or reuse our services without permission.</p>
+
+        <h2>SECTION 3 – ACCURACY OF INFORMATION</h2>
+        <p>We strive to provide accurate content, but we are not liable for outdated or incorrect material. You are
+            responsible for verifying any academic or exam information presented on our platform.</p>
+
+        <h2>SECTION 4 – SERVICE MODIFICATIONS</h2>
+        <p>We may:</p>
+        <ul>
+            <li>Add, update, or remove mock tests and features at any time.</li>
+            <li>Change any part of the service without prior notice.</li>
+        </ul>
+
+        <h2>SECTION 5 – THIRD-PARTY TOOLS & LINKS</h2>
+        <p>We may use third-party services like Google Forms, EmailJS, or analytics tools. Once you leave our site or
+            interact with third-party tools, their own policies apply. We’re not liable for third-party sites or
+            services.</p>
+
+        <h2>SECTION 6 – USER BEHAVIOR & ETHICS</h2>
+        <p>By using Mock Tute, you agree:</p>
+        <ul>
+            <li>Not to cheat, misuse mock tests, or submit copied work.</li>
+            <li>Not to spread malware, spam, or perform harmful actions.</li>
+            <li>To maintain respectful behavior toward others on the platform.</li>
+        </ul>
+        <p>Unethical use may lead to:</p>
+        <ul>
+            <li>Account suspension or termination.</li>
+            <li>Denial of access to free services.</li>
+            <li>Revocation of any issued certificates.</li>
+        </ul>
+
+        <h2>SECTION 7 – PERSONAL INFORMATION</h2>
+        <p>Your use of our site is subject to our Privacy Policy, which governs how we collect and use your data.</p>
+
+        <h2>SECTION 8 – ERRORS & OMISSIONS</h2>
+        <p>Occasionally, errors may appear in content or features. We reserve the right to:</p>
+        <ul>
+            <li>Fix inaccuracies without prior notice.</li>
+            <li>Update or revise any part of the platform.</li>
+        </ul>
+
+        <h2>SECTION 9 – PROHIBITED USES</h2>
+        <p>You may not use our site for:</p>
+        <ul>
+            <li>Any illegal purpose.</li>
+            <li>Discrimination, abuse, or offensive behavior.</li>
+            <li>Uploading malicious code or violating data privacy.</li>
+            <li>Spamming, phishing, or scraping data.</li>
+        </ul>
+        <p>Violation of any rule will result in immediate action.</p>
+
+        <h2>SECTION 10 – DISCLAIMER OF WARRANTY</h2>
+        <p>Mock Tute is provided "as is" and "as available."</p>
+        <p>We do not guarantee:</p>
+        <ul>
+            <li>That the platform will be error-free or uninterrupted.</li>
+            <li>That the content will always be accurate.</li>
+        </ul>
+        <p>We are not responsible for any loss, damage, or issues resulting from your use of this free platform.</p>
+
+        <h2>SECTION 11 – INDEMNIFICATION</h2>
+        <p>You agree to defend and hold Mock Tute, its creators, and affiliates harmless against any legal claims or
+            liabilities arising from:</p>
+        <ul>
+            <li>Your use of the service.</li>
+            <li>Your violation of these terms or applicable laws.</li>
+        </ul>
+
+        <h2>SECTION 12 – TERMINATION</h2>
+        <p>We may terminate your access if:</p>
+        <ul>
+            <li>You breach these Terms.</li>
+            <li>We detect unethical or illegal use.</li>
+        </ul>
+        <p>You may stop using our platform at any time.</p>
+
+        <h2>SECTION 13 – ENTIRE AGREEMENT</h2>
+        <p>These Terms represent the complete agreement between you and Mock Tute and override any previous
+            understandings.</p>
+
+        <h2>SECTION 14 – GOVERNING LAW</h2>
+        <p>These Terms are governed by Indian law.</p>
+        <p><strong>Jurisdiction: Jaipur, Rajasthan</strong></p>
+
+        <h2>SECTION 15 – CHANGES TO TERMS</h2>
+        <p>We may update these Terms of Service at any time.</p>
+        <p>Changes will be posted on this page. Continued use of the site means you accept the updated terms.</p>
+
+        <h2>CONTACT US</h2>
+        <p>For questions, support, or concerns:</p>
+        <p>Email: <a href="mailto:mocktute6@gmail.com">mocktute6@gmail.com</a></p>
+        <p>Website: <a href="https://mocktute.com">https://mocktute.com</a></p>
+
+        <button class="download-btn">Download Terms of Service</button>
+    </div>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6236872122169105"
+        crossorigin="anonymous"></script>
+    <footer class="footer-section">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <i class="fas fa-book"></i>
+                    <span>MockTute</span>
+                </div>
+                <p>Empowering your learning journey with free resources.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="allcourse.html">Courses</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="help.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="allcourse.html">Explore Courses</a></li>
+                    <li><a href="privacypolicy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Use</a></li>
+                    <li><a href="help.html">Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-column footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: mocktute6@gmail.com</p>
+                <p>Phone: +91 93694 45575</p>
+                <p>Address: 123 Learning Lane, Tech City, India</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 MockTute. All rights reserved. | <a href="terms.html">Terms</a> | <a
+                    href="privacypolicy.html">Privacy</a></p>
+        </div>
+    </footer>
+</body>
+
+</html>

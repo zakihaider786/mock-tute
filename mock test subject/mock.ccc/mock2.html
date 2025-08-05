@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCC Mock Test 2 - MockTute</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f3f4f6;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .quiz-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            height: 100vh;
+            background: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        .left-panel {
+            padding: 2rem;
+            overflow-y: auto;
+            background: white;
+        }
+        .right-panel {
+            background: #f9fafb;
+            padding: 2rem;
+            border-left: 1px solid #e5e7eb;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(90deg, #4c1d95, #1e3a8a);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .timer {
+            font-size: 1.25rem;
+            font-weight: 600;
+            background: #dc2626;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+        }
+        .submit-btn {
+            background: #2563eb;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 11;
+        }
+        .submit-btn:hover {
+            background: #1e40af;
+        }
+        .logo-section {
+            margin-bottom: 1.5rem;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+        .subtitle {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        .quiz-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        .instructions {
+            font-size: 0.875rem;
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+            background: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+        .scoring-info {
+            font-size: 0.875rem;
+            color: #15803d;
+            margin-bottom: 0.5rem;
+        }
+        .question-text {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        .options label {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            background: #f9fafb;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-size: 0.75rem;
+        }
+        .options label:hover {
+            background: #e5e7eb;
+        }
+        .options input[type="radio"] {
+            margin-right: 0.75rem;
+            accent-color: #4c1d95;
+        }
+        .option-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #1f2937;
+            margin-right: 0.5rem;
+        }
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .quiz-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        .previous-btn {
+            background: #6b7280;
+            color: white;
+        }
+        .previous-btn:hover {
+            background: #4b5563;
+        }
+        .clear-btn {
+            background: #ef4444;
+            color: white;
+        }
+        .clear-btn:hover {
+            background: #dc2626;
+        }
+        .next-btn {
+            background: #10b981;
+            color: white;
+        }
+        .next-btn:hover {
+            background: #059669;
+        }
+        .question-tracker {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .tracker-item {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+        }
+        .not-answered {
+            background: #ef4444;
+        }
+        .attempted {
+            background: #10b981;
+        }
+        .unseen {
+            background: #d1d5db;
+        }
+        .current {
+            border: 2px solid #4c1d95;
+        }
+        .legend {
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        .legend-color {
+            width: 1rem;
+            height: 1rem;
+            border-radius: 0.25rem;
+            margin-right: 0.5rem;
+        }
+        .loader-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4c1d95;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .results-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .results-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+        }
+        .result-card {
+            background: #f9fafb;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .result-card h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+        .result-card p {
+            font-size: 1rem;
+            color: #4b5563;
+        }
+        .result-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        .snapshot-btn {
+            background: #4c1d95;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+        }
+        .snapshot-btn:hover {
+            background: #3b0764;
+        }
+        .close-results {
+            background: #ef4444;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+        }
+        .close-results:hover {
+            background: #dc2626;
+        }
+        .confirm-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .confirm-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+        .confirm-container p {
+            font-size: 1rem;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+        }
+        .confirm-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        .confirm-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .yes-btn {
+            background: #10b981;
+            color: white;
+        }
+        .yes-btn:hover {
+            background: #059669;
+        }
+        .no-btn {
+            background: #ef4444;
+            color: white;
+        }
+        .no-btn:hover {
+            background: #dc2626;
+        }
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+        @media (max-width: 768px) {
+            .quiz-container {
+                grid-template-columns: 1fr;
+                overflow-y: auto;
+            }
+            .right-panel {
+                border-left: none;
+                border-top: 1px solid #e5e7eb;
+            }
+            .left-panel {
+                padding: 1rem;
+                padding-top: 4rem;
+                padding-bottom: 5rem;
+            }
+            .right-panel {
+                padding: 1rem;
+            }
+            .header {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                padding: 0.5rem 1rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .timer {
+                font-size: 1rem;
+                padding: 0.3rem 0.6rem;
+            }
+            .submit-btn {
+                position: fixed;
+                top: 0.5rem;
+                right: 1rem;
+                padding: 0.3rem 0.8rem;
+                font-size: 0.875rem;
+                z-index: 11;
+            }
+            .button-group {
+                display: none;
+            }
+            .bottom-nav {
+                display: flex;
+                padding: 0.5rem 1rem;
+            }
+            .quiz-btn {
+                padding: 0.5rem;
+                font-size: 0.75rem;
+                flex: 1;
+                text-align: center;
+            }
+            .previous-btn {
+                margin-right: 0.5rem;
+            }
+            .clear-btn {
+                margin: 0 0.5rem;
+            }
+            .next-btn {
+                margin-left: 0.5rem;
+            }
+            .question-tracker {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            .confirm-container {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <div class="left-panel">
+            <div class="header">
+                <div class="timer" id="timer">14:00</div>
+            </div>
+            <div class="logo-section">
+                <div class="logo">SmartKeeda</div>
+                <div class="subtitle">Govt Exam Prep App</div>
+            </div>
+            <h2 class="quiz-title">CCC Mock Test 2</h2>
+            <div class="instructions">
+                <p>Directions: Read the following questions carefully and choose the right answer.</p>
+            </div>
+            <div class="scoring-info">Scoring: <span class="text-green-600">+1</span> for correct | <span class="text-red-600">-0.25</span> for incorrect</div>
+            <div class="question">
+                <p class="question-text">1. Flash memory is also called __<br>
+                    फ़्लैश मेमोरी को ____ भी कहते है</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="1"> Flash RAM</label>
+                    <label><input type="radio" name="q1" value="2"> Flash ROM</label>
+                    <label><input type="radio" name="q1" value="3"> Flash DRAM</label>
+                    <label><input type="radio" name="q1" value="4"> Flash DROM</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">2. The built in permanent memory in your computer is __.<br>
+                    आपके कम्प्यूटर में बिल्ट स्थायी memory __ होती है।</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="1"> ROM</label>
+                    <label><input type="radio" name="q2" value="2"> CPU</label>
+                    <label><input type="radio" name="q2" value="3"> DVD-ROM</label>
+                    <label><input type="radio" name="q2" value="4"> RAM</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">3. Which of the following is the fastest, biggest, costliest computer?<br>
+                    निम्नलिखित में से सबसे तेज, सबसे बड़ा, सबसे महंगा कंप्यूटर कौन-सा है?</p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="1"> Notebook / नोटबुक</label>
+                    <label><input type="radio" name="q3" value="2"> Personal computer / पर्सनल कंप्यूटर</label>
+                    <label><input type="radio" name="q3" value="3"> Laptop / लैपटॉप</label>
+                    <label><input type="radio" name="q3" value="4"> Super computer / सुपर कम्प्यूटर</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">4. C was developed by __.<br>
+                    C _____ के द्वारा विकसित किया गया था।</p>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="1"> Ada Warren / ऐडा वाएरन</label>
+                    <label><input type="radio" name="q4" value="2"> Bill Gates / बिल गेट्स</label>
+                    <label><input type="radio" name="q4" value="3"> None of these / इनमे से कोई नहीं</label>
+                    <label><input type="radio" name="q4" value="4"> Dennis Richie / डेनिस रिची</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">5. Which device is used to back up data?<br>
+                    डाटा के बैकअप के लिए कौन सी डिवाइस का प्रयोग किया जाता है?</p>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="1"> Floppy disk</label>
+                    <label><input type="radio" name="q5" value="2"> Tape</label>
+                    <label><input type="radio" name="q5" value="3"> Network Drive</label>
+                    <label><input type="radio" name="q5" value="4"> All of the above / उपरोक्त सभी</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">6. SRAM stands for –<br>
+                    SRAM से तात्पर्य है –</p>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="1"> Special Random Access Memory</label>
+                    <label><input type="radio" name="q6" value="2"> Supreme Random Access Memory</label>
+                    <label><input type="radio" name="q6" value="3"> Static Random Access Memory</label>
+                    <label><input type="radio" name="q6" value="4"> Stable Random Access Memory</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">7. Where does the date and time appear on the desktop?<br>
+                    दिनांक और समय डेस्कटॉप पर कहाँ उपस्थित होते है?</p>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="1"> Keyboard / की-बोर्ड</label>
+                    <label><input type="radio" name="q7" value="2"> My-computer / माई-कंप्यूटर</label>
+                    <label><input type="radio" name="q7" value="3"> Task bar / टास्क-बार</label>
+                    <label><input type="radio" name="q7" value="4"> Recycle Bin / रीसायकल बिन</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">8. Microprocessor is the brain of the computer and it is also called as __?<br>
+                    मिक्रोप्रोसेसर कम्प्यूटर का दिमाग है तथा इसे ____ भी कहा जाता है?</p>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="1"> Microchip / माइक्रोचिप</label>
+                    <label><input type="radio" name="q8" value="2"> Macrochip / मार्कोचिप</label>
+                    <label><input type="radio" name="q8" value="3"> Microprocessor / मिक्रोप्रोसेसर</label>
+                    <label><input type="radio" name="q8" value="4"> The calculator / कैलकुलेटर</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">9. A set of instructions for a computer to perform a task is called __<br>
+                    कंप्यूटर को कार्य करने के लिए निर्देशों के एक सेट को ___ कहा जाता है</p>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="1"> Mentor / मेंटर</label>
+                    <label><input type="radio" name="q9" value="2"> Instructor / इंस्ट्रक्टर</label>
+                    <label><input type="radio" name="q9" value="3"> Compiler / कम्पाइलर</label>
+                    <label><input type="radio" name="q9" value="4"> Program / प्रोग्राम</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">10. By what name is the connection between the micro process memory and other parts of the microcomputer known?<br>
+                    माइक्रो कम्प्यूटर के माइक्रो प्रोसेस memory और अन्य भाग के बीच जुड़ाव किस नाम से जाना जाता है?</p>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="1"> Path / पाथ</label>
+                    <label><input type="radio" name="q10" value="2"> Address bus / एड्रेस बस</label>
+                    <label><input type="radio" name="q10" value="3"> Root / रूट</label>
+                    <label><input type="radio" name="q10" value="4"> All of these / इनमे से सभी</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">11. What is the name of India’s first super computer?<br>
+                    इंडिया के पहले सुपर कंप्यूटर का नाम है?</p>
+                <div class="options">
+                    <label><input type="radio" name="q11" value="1"> Saga 220</label>
+                    <label><input type="radio" name="q11" value="2"> PARAM 8000</label>
+                    <label><input type="radio" name="q11" value="3"> ENIAC</label>
+                    <label><input type="radio" name="q11" value="4"> EDVAC</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">12. Which of the following devices is both input and output?<br>
+                    निम्न में से कौन-सा डिवाइस इनपुट और आउटपुट दोनों है?</p>
+                <div class="options">
+                    <label><input type="radio" name="q12" value="1"> Printer / प्रिंटर</label>
+                    <label><input type="radio" name="q12" value="2"> Speaker / स्पीकर</label>
+                    <label><input type="radio" name="q12" value="3"> Modem / मॉडेम</label>
+                    <label><input type="radio" name="q12" value="4"> Monitor / मॉनिटर</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">13. Which technology was used in first generation computers?<br>
+                    First Generation के कंप्यूटरों में किस टेक्नोलॉजी का प्रयोग होता था?</p>
+                <div class="options">
+                    <label><input type="radio" name="q13" value="1"> Vacuum Tube</label>
+                    <label><input type="radio" name="q13" value="2"> IC Chip</label>
+                    <label><input type="radio" name="q13" value="3"> VLSI</label>
+                    <label><input type="radio" name="q13" value="4"> None of these / इनमें से कोई नहीं</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">14. Which of the following memory allows simultaneous read and write operations?<br>
+                    निम्न में कौन-सी मेमोरी Read एवं Write ऑपरेशन को साथ-साथ करने की अनुमति देता है?</p>
+                <div class="options">
+                    <label><input type="radio" name="q14" value="1"> ROM</label>
+                    <label><input type="radio" name="q14" value="2"> RAM</label>
+                    <label><input type="radio" name="q14" value="3"> EPROM</label>
+                    <label><input type="radio" name="q14" value="4"> CD-ROM</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">15. Which of the following is the most common pointing input device?<br>
+                    निम्न में से सबसे कॉमन पोइंटिंग इनपुट डिवाइस है?</p>
+                <div class="options">
+                    <label><input type="radio" name="q15" value="1"> TouchPad</label>
+                    <label><input type="radio" name="q15" value="2"> Touch Screen</label>
+                    <label><input type="radio" name="q15" value="3"> Mouse</label>
+                    <label><input type="radio" name="q15" value="4"> Track ball</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">16. On which button is the help menu available?<br>
+                    हेल्प मेनू किस बटन पर उपलब्ध होता है?</p>
+                <div class="options">
+                    <label><input type="radio" name="q16" value="1"> End</label>
+                    <label><input type="radio" name="q16" value="2"> Start</label>
+                    <label><input type="radio" name="q16" value="3"> Turn Off</label>
+                    <label><input type="radio" name="q16" value="4"> Restart</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">17. Which of the following is not a pointing device?<br>
+                    निम्न में से कौन-सा एक पोइंटिंग डिवाइस नहीं है?</p>
+                <div class="options">
+                    <label><input type="radio" name="q17" value="1"> Mouse / माउस</label>
+                    <label><input type="radio" name="q17" value="2"> Light pen / प्रकाशीय पेन</label>
+                    <label><input type="radio" name="q17" value="3"> Joystick / जॉयस्टिक</label>
+                    <label><input type="radio" name="q17" value="4"> Scanner / स्कैनर</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">18. Semiconductor transistor was used in which generation?<br>
+                    Semiconductor ट्रांजिस्टर का प्रयोग किस पीढ़ी में किया गया?</p>
+                <div class="options">
+                    <label><input type="radio" name="q18" value="1"> Second generation / द्वितीय पीढ़ी</label>
+                    <label><input type="radio" name="q18" value="2"> Third generation / तृतीय पीढ़ी</label>
+                    <label><input type="radio" name="q18" value="3"> Fourth generation / चतुर्थ पीढ़ी</label>
+                    <label><input type="radio" name="q18" value="4"> None / कोई नहीं</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">19. What is the speed of the printer measured in?<br>
+                    प्रिंटर की गति किसमें मापते है?</p>
+                <div class="options">
+                    <label><input type="radio" name="q19" value="1"> PPM</label>
+                    <label><input type="radio" name="q19" value="2"> CPM</label>
+                    <label><input type="radio" name="q19" value="3"> LPM</label>
+                    <label><input type="radio" name="q19" value="4"> NPM</label>
+                </div>
+            </div>
+            <div class="question">
+                <p class="question-text">20. When a computer prints a report, it is called?<br>
+                    जब कोई Computer रिपोर्ट प्रिंट करता है, तो वह कहलाता है?</p>
+                <div class="options">
+                    <label><input type="radio" name="q20" value="1"> Hard Copy</label>
+                    <label><input type="radio" name="q20" value="2"> Soft Copy</label>
+                    <label><input type="radio" name="q20" value="3"> System Copy</label>
+                    <label><input type="radio" name="q20" value="4"> None of these / इनमें से कोई नहीं</label>
+                </div>
+            </div>
+            <div class="button-group">
+                <button class="quiz-btn previous-btn" onclick="goToPrevious()">Previous</button>
+                <button class="quiz-btn clear-btn" onclick="clearSelection()">Clear selection</button>
+                <button class="quiz-btn next-btn" onclick="saveAndNext()">Save & Next</button>
+            </div>
+        </div>
+        <div class="right-panel">
+            <h2 class="quiz-title">CCC Mock Test 2</h2>
+            <div class="question-tracker">
+                <div class="tracker-item attempted current">1</div>
+                <div class="tracker-item unseen">2</div>
+                <div class="tracker-item unseen">3</div>
+                <div class="tracker-item unseen">4</div>
+                <div class="tracker-item unseen">5</div>
+                <div class="tracker-item unseen">6</div>
+                <div class="tracker-item unseen">7</div>
+                <div class="tracker-item unseen">8</div>
+                <div class="tracker-item unseen">9</div>
+                <div class="tracker-item unseen">10</div>
+                <div class="tracker-item unseen">11</div>
+                <div class="tracker-item unseen">12</div>
+                <div class="tracker-item unseen">13</div>
+                <div class="tracker-item unseen">14</div>
+                <div class="tracker-item unseen">15</div>
+                <div class="tracker-item unseen">16</div>
+                <div class="tracker-item unseen">17</div>
+                <div class="tracker-item unseen">18</div>
+                <div class="tracker-item unseen">19</div>
+                <div class="tracker-item unseen">20</div>
+            </div>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color bg-green-500"></div>
+                    Attempted
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color bg-red-500"></div>
+                    Not Answered
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color bg-gray-400"></div>
+                    Unseen
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="submit-btn" onclick="showConfirmPopup()">Submit Quiz</button>
+    <div class="bottom-nav">
+        <button class="quiz-btn previous-btn" onclick="goToPrevious()">Previous</button>
+        <button class="quiz-btn clear-btn" onclick="clearSelection()">Clear selection</button>
+        <button class="quiz-btn next-btn" onclick="saveAndNext()">Save & Next</button>
+    </div>
+    <div class="loader-overlay" id="loaderOverlay">
+        <div class="loader"></div>
+    </div>
+    <div class="confirm-overlay" id="confirmOverlay">
+        <div class="confirm-container">
+            <p>Do you want to submit this test? Are you sure?<br>
+               क्या आप इस टेस्ट को जमा करना चाहते हैं? क्या आप निश्चित हैं?</p>
+            <div class="confirm-buttons">
+                <button class="confirm-btn yes-btn" onclick="confirmSubmit()">Yes / हाँ</button>
+                <button class="confirm-btn no-btn" onclick="cancelSubmit()">No / नहीं</button>
+            </div>
+        </div>
+    </div>
+    <div class="results-overlay" id="resultsOverlay">
+        <div class="results-container">
+            <h2 class="text-2xl font-bold mb-4">Test Results</h2>
+            <div class="result-card">
+                <h3>Score</h3>
+                <p id="score"></p>
+            </div>
+            <div class="result-card">
+                <h3>Accuracy</h3>
+                <p id="accuracy"></p>
+            </div>
+            <div class="result-card">
+                <h3>Time Taken</h3>
+                <p id="timeTaken"></p>
+            </div>
+            <div class="result-card">
+                <h3>Correct Answers</h3>
+                <p id="correctAnswers"></p>
+            </div>
+            <div class="result-card">
+                <h3>Incorrect Answers</h3>
+                <p id="incorrectAnswers"></p>
+            </div>
+            <div class="result-card">
+                <h3>Skipped Questions</h3>
+                <p id="skippedQuestions"></p>
+            </div>
+            <div class="result-buttons">
+                <button class="snapshot-btn" onclick="takeSnapshot()">Take Snapshot</button>
+                <button class="close-results" onclick="closeResults()">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script>
+        let timeLeft = 14 * 60; // 14 minutes in seconds
+        let currentQuestion = 1;
+        let answers = {};
+        let trackerStatus = Array(20).fill('unseen');
+        trackerStatus[0] = 'attempted'; // Question 1 is current
+        const correctAnswers = {
+            q1: '1', q2: '1', q3: '4', q4: '4', q5: '4', q6: '3', q7: '3', q8: '1', q9: '4', q10: '2',
+            q11: '2', q12: '3', q13: '1', q14: '2', q15: '3', q16: '2', q17: '4', q18: '1', q19: '1', q20: '1'
+        };
+
+        function updateTimer() {
+            const timer = document.getElementById('timer');
+            timeLeft--;
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timer.textContent = `${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitQuiz();
+            }
+        }
+        const timerInterval = setInterval(updateTimer, 1000);
+
+        function updateTracker() {
+            const trackerItems = document.querySelectorAll('.tracker-item');
+            trackerItems.forEach((item, index) => {
+                item.classList.remove('not-answered', 'attempted', 'unseen', 'current');
+                item.classList.add(trackerStatus[index]);
+                if (index + 1 === currentQuestion) {
+                    item.classList.add('current');
+                }
+                item.onclick = () => goToQuestion(index + 1);
+            });
+        }
+
+        function goToQuestion(index) {
+            currentQuestion = index;
+            document.querySelectorAll('.question').forEach((q, i) => {
+                q.style.display = i + 1 === currentQuestion ? 'block' : 'none';
+            });
+            updateTracker();
+        }
+
+        function goToPrevious() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                document.querySelectorAll('.question').forEach((q, index) => {
+                    q.style.display = index + 1 === currentQuestion ? 'block' : 'none';
+                });
+                updateTracker();
+            }
+        }
+
+        function clearSelection() {
+            const selected = document.querySelector(`input[name="q${currentQuestion}"]:checked`);
+            if (selected) {
+                selected.checked = false;
+                delete answers[currentQuestion];
+                trackerStatus[currentQuestion - 1] = 'not-answered';
+                updateTracker();
+            }
+        }
+
+        function saveAndNext() {
+            const selected = document.querySelector(`input[name="q${currentQuestion}"]:checked`);
+            if (selected) {
+                answers[currentQuestion] = selected.value;
+                trackerStatus[currentQuestion - 1] = 'attempted';
+            } else {
+                trackerStatus[currentQuestion - 1] = 'not-answered';
+            }
+            if (currentQuestion < 20) {
+                currentQuestion++;
+                document.querySelectorAll('.question').forEach((q, index) => {
+                    q.style.display = index + 1 === currentQuestion ? 'block' : 'none';
+                });
+                updateTracker();
+            }
+        }
+
+        function showConfirmPopup() {
+            document.getElementById('confirmOverlay').style.display = 'flex';
+        }
+
+        function confirmSubmit() {
+            document.getElementById('confirmOverlay').style.display = 'none';
+            submitQuiz();
+        }
+
+        function cancelSubmit() {
+            document.getElementById('confirmOverlay').style.display = 'none';
+        }
+
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            document.getElementById('loaderOverlay').style.display = 'flex';
+            setTimeout(() => {
+                document.getElementById('loaderOverlay').style.display = 'none';
+                let score = 0;
+                let correctCount = 0;
+                let incorrectCount = 0;
+                let skippedCount = 0;
+
+                for (let q = 1; q <= 20; q++) {
+                    if (answers[q]) {
+                        if (answers[q] === correctAnswers[`q${q}`]) {
+                            score += 1;
+                            correctCount++;
+                        } else {
+                            score -= 0.25;
+                            incorrectCount++;
+                        }
+                    } else {
+                        skippedCount++;
+                    }
+                }
+                const accuracy = ((correctCount / 20) * 100).toFixed(2);
+                const timeTaken = 14 * 60 - timeLeft;
+                const minutesTaken = Math.floor(timeTaken / 60);
+                const secondsTaken = timeTaken % 60;
+
+                document.getElementById('score').textContent = `${score}/20`;
+                document.getElementById('accuracy').textContent = `${accuracy}%`;
+                document.getElementById('timeTaken').textContent = `${minutesTaken}:${secondsTaken < 10 ? '0' : ''}${secondsTaken}`;
+                document.getElementById('correctAnswers').textContent = `${correctCount}`;
+                document.getElementById('incorrectAnswers').textContent = `${incorrectCount}`;
+                document.getElementById('skippedQuestions').textContent = `${skippedCount}`;
+                document.getElementById('resultsOverlay').style.display = 'flex';
+            }, 1000); // 1-second loader
+        }
+
+        function takeSnapshot() {
+            html2canvas(document.querySelector('.results-container')).then(canvas => {
+                const link = document.createElement('a');
+                link.href = canvas.toDataURL('image/jpeg');
+                link.download = 'ccc-mock-test-2-results.jpg';
+                link.click();
+            });
+        }
+
+        function closeResults() {
+            document.getElementById('resultsOverlay').style.display = 'none';
+            window.location.href = 'index.html';
+        }
+
+        // Initialize: show only the first question
+        document.querySelectorAll('.question').forEach((q, index) => {
+            q.style.display = index === 0 ? 'block' : 'none';
+        });
+        updateTracker();
+    </script>
+</body>
+</html>

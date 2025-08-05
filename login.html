@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MockTute - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #F7EDFD;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            width: 100%;
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            justify-content: center;
+        }
+
+        .book-logo {
+            position: relative;
+            width: 44px;
+            height: 36px;
+            background: linear-gradient(135deg, #7b2cbf, #5a189a);
+            border-radius: 8px;
+            transform: perspective(300px) rotateY(-12deg);
+            box-shadow: 3px 3px 12px rgba(123, 44, 191, 0.3);
+            overflow: hidden;
+        }
+
+        .book-logo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 1.5px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateX(-50%);
+        }
+
+        .exclamation {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: 900;
+            font-size: 18px;
+            text-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 600;
+            color: #5a189a;
+            letter-spacing: -0.3px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .login-section {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            background: linear-gradient(135deg, #ffffff, #f9f5ff);
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .login-image {
+            max-width: 320px;
+        }
+
+        .login-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            width: 320px;
+        }
+
+        .login-form h2 {
+            font-size: 30px;
+            font-weight: 600;
+            color: #5a189a;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-group label {
+            font-size: 15px;
+            font-weight: 500;
+            color: #333;
+            letter-spacing: 0.2px;
+        }
+
+        .form-group input {
+            padding: 14px;
+            font-size: 15px;
+            border: 1.5px solid #8a2be2;
+            border-radius: 8px;
+            outline: none;
+            background: #f9f9fb;
+        }
+
+        .form-group input:focus {
+            border-color: #5a189a;
+            background: #ffffff;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+            position: relative;
+        }
+
+        .login-btn,
+        .signup-btn {
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, #7b2cbf, #5a189a);
+            border: none;
+            color: white;
+            box-shadow: 0 4px 15px rgba(90, 24, 154, 0.3);
+            position: relative;
+            transition: opacity 0.3s;
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .signup-btn {
+            background: transparent;
+            border: 1.5px solid #5a189a;
+            color: #5a189a;
+            box-shadow: 0 4px 15px rgba(90, 24, 154, 0.2);
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .spinner {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #5a189a;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 12px 15px;
+            }
+
+            .book-logo {
+                width: 36px;
+                height: 28px;
+            }
+
+            .logo-text {
+                font-size: 20px;
+            }
+
+            .login-section {
+                flex-direction: column;
+                gap: 20px;
+                padding: 24px;
+                width: 90%;
+            }
+
+            .login-image {
+                display: none;
+            }
+
+            .login-form {
+                width: 100%;
+            }
+
+            .login-form h2 {
+                font-size: 24px;
+            }
+
+            .form-group label {
+                font-size: 14px;
+            }
+
+            .form-group input {
+                padding: 12px;
+                font-size: 14px;
+            }
+
+            .button-group {
+                flex-direction: column;
+                gap: 12px;
+                margin-top: 24px;
+            }
+
+            .login-btn,
+            .signup-btn {
+                padding: 14px;
+                font-size: 15px;
+            }
+
+            .spinner {
+                width: 24px;
+                height: 24px;
+                border-width: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <div class="book-logo">
+                <div class="exclamation">!</div>
+            </div>
+            <div class="logo-text">MockTute</div>
+        </div>
+    </header>
+
+    <section class="login-section">
+        <div class="login-image">
+            <img src="images/login-image.jpg" alt="Login Image">
+        </div>
+        <div class="login-form">
+            <h2>Login to MockTute</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">Email ID</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="error-message" id="error-message"></div>
+                <div class="button-group">
+                    <button type="submit" class="login-btn" id="login-btn">Login</button>
+                    <button type="button" class="signup-btn" onclick="window.location.href='signup.html'">Sign Up</button>
+                    <div class="spinner" id="spinner"></div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <script type="module">
+        // Import Firebase SDKs
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+        import { getAuth, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAwPzcMhrot3bLBi-lGVRG4hK11cfefb0Q",
+            authDomain: "mock-tute.firebaseapp.com",
+            projectId: "mock-tute",
+            storageBucket: "mock-tute.firebasestorage.app",
+            messagingSenderId: "461510616880",
+            appId: "1:461510616880:web:168a33104bfd069036caf5",
+            measurementId: "G-NHD8Z7Q8EE",
+            databaseURL: "https://mock-tute-default-rtdb.firebaseio.com"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // Handle form submission
+        document.getElementById('login-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const loginBtn = document.getElementById('login-btn');
+            const spinner = document.getElementById('spinner');
+            const errorMessage = document.getElementById('error-message');
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            // Reset error message and show spinner
+            errorMessage.style.display = 'none';
+            errorMessage.textContent = '';
+            loginBtn.disabled = true;
+            spinner.style.display = 'block';
+
+            // Basic validation
+            if (!email || !password) {
+                errorMessage.textContent = 'Please fill in all fields.';
+                errorMessage.style.display = 'block';
+                loginBtn.disabled = false;
+                spinner.style.display = 'none';
+                return;
+            }
+
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                errorMessage.textContent = 'Please enter a valid email address.';
+                errorMessage.style.display = 'block';
+                loginBtn.disabled = false;
+                spinner.style.display = 'none';
+                return;
+            }
+
+            try {
+                // Sign in with Firebase Authentication
+                await signInWithEmailAndPassword(auth, email, password);
+
+                // Clear form and redirect
+                document.getElementById('login-form').reset();
+                spinner.style.display = 'none';
+                window.location.href = 'index.html';
+            } catch (error) {
+                console.error('Error during login:', error);
+                let errorMsg = 'An error occurred. Please try again.';
+                if (error.code === 'auth/user-not-found') {
+                    errorMsg = 'No account found with this email.';
+                } else if (error.code === 'auth/wrong-password') {
+                    errorMsg = 'Incorrect password.';
+                } else if (error.code === 'auth/invalid-email') {
+                    errorMsg = 'Invalid email address.';
+                } else if (error.code === 'auth/too-many-requests') {
+                    errorMsg = 'Too many attempts. Please try again later.';
+                }
+                errorMessage.textContent = errorMsg;
+                errorMessage.style.display = 'block';
+                loginBtn.disabled = false;
+                spinner.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

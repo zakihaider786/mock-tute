@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MockTute - Sign Up</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #F7EDFD;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            width: 100%;
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            justify-content: center;
+        }
+
+        .book-logo {
+            position: relative;
+            width: 44px;
+            height: 36px;
+            background: linear-gradient(135deg, #7b2cbf, #5a189a);
+            border-radius: 8px;
+            transform: perspective(300px) rotateY(-12deg);
+            box-shadow: 3px 3px 12px rgba(123, 44, 191, 0.3);
+            overflow: hidden;
+        }
+
+        .book-logo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 1.5px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateX(-50%);
+        }
+
+        .exclamation {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: 900;
+            font-size: 18px;
+            text-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 600;
+            color: #5a189a;
+            letter-spacing: -0.3px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .signup-section {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            background: linear-gradient(135deg, #ffffff, #f9f5ff);
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .signup-image {
+            max-width: 320px;
+        }
+
+        .signup-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .signup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            width: 320px;
+        }
+
+        .signup-form h2 {
+            font-size: 30px;
+            font-weight: 600;
+            color: #5a189a;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-group label {
+            font-size: 15px;
+            font-weight: 500;
+            color: #333;
+            letter-spacing: 0.2px;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 14px;
+            font-size: 15px;
+            border: 1.5px solid #8a2be2;
+            border-radius: 8px;
+            outline: none;
+            background: #f9f9fb;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #5a189a;
+            background: #ffffff;
+        }
+
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%235a189a' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+            position: relative;
+        }
+
+        .signup-btn,
+        .login-btn {
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .signup-btn {
+            background: linear-gradient(135deg, #7b2cbf, #5a189a);
+            border: none;
+            color: white;
+            box-shadow: 0 4px 15px rgba(90, 24, 154, 0.3);
+            position: relative;
+            transition: opacity 0.3s;
+        }
+
+        .signup-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .login-btn {
+            background: transparent;
+            border: 1.5px solid #5a189a;
+            color: #5a189a;
+            box-shadow: 0 4px 15px rgba(90, 24, 154, 0.2);
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .spinner {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #5a189a;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 12px 15px;
+            }
+
+            .book-logo {
+                width: 36px;
+                height: 28px;
+            }
+
+            .logo-text {
+                font-size: 20px;
+            }
+
+            .signup-section {
+                flex-direction: column;
+                gap: 20px;
+                padding: 24px;
+                width: 90%;
+            }
+
+            .signup-image {
+                display: none;
+            }
+
+            .signup-form {
+                width: 100%;
+            }
+
+            .signup-form h2 {
+                font-size: 24px;
+            }
+
+            .form-group label {
+                font-size: 14px;
+            }
+
+            .form-group input,
+            .form-group select {
+                padding: 12px;
+                font-size: 14px;
+            }
+
+            .button-group {
+                flex-direction: column;
+                gap: 12px;
+                margin-top: 24px;
+            }
+
+            .signup-btn,
+            .login-btn {
+                padding: 14px;
+                font-size: 15px;
+            }
+
+            .spinner {
+                width: 24px;
+                height: 24px;
+                border-width: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <div class="book-logo">
+                <div class="exclamation">!</div>
+            </div>
+            <div class="logo-text">MockTute</div>
+        </div>
+    </header>
+
+    <section class="signup-section">
+        <div class="signup-image">
+            <img src="images/signup-image.jpg" alt="SignUp Image">
+        </div>
+        <div class="signup-form">
+            <h2>Sign Up for MockTute</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="first-name">First Name</label>
+                    <input type="text" id="first-name" name="first-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email ID</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone No</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="preparation">Preparation For</label>
+                    <select id="preparation" name="preparation" required>
+                        <option value="" disabled selected>Select an option</option>
+                        <option value="CCC">CCC</option>
+                        <option value="ADCA">ADCA</option>
+                        <option value="TALLY">TALLY</option>
+                        <option value="OLEVEL">OLEVEL</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="error-message" id="error-message"></div>
+                <div class="button-group">
+                    <button type="submit" class="signup-btn" id="signup-btn">Sign Up</button>
+                    <button type="button" class="login-btn" onclick="window.location.href='login.html'">Login</button>
+                    <div class="spinner" id="spinner"></div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <script type="module">
+        // Import Firebase SDKs
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+        import { getDatabase, ref, set } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
+        import { getAuth, createUserWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAwPzcMhrot3bLBi-lGVRG4hK11cfefb0Q",
+            authDomain: "mock-tute.firebaseapp.com",
+            projectId: "mock-tute",
+            storageBucket: "mock-tute.firebasestorage.app",
+            messagingSenderId: "461510616880",
+            appId: "1:461510616880:web:168a33104bfd069036caf5",
+            measurementId: "G-NHD8Z7Q8EE",
+            databaseURL: "https://mock-tute-default-rtdb.firebaseio.com"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const database = getDatabase(app);
+
+        // Handle form submission
+        document.getElementById('signup-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const signupBtn = document.getElementById('signup-btn');
+            const spinner = document.getElementById('spinner');
+            const errorMessage = document.getElementById('error-message');
+            const firstName = document.getElementById('first-name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const preparation = document.getElementById('preparation').value;
+
+            // Reset error message and show spinner
+            errorMessage.style.display = 'none';
+            errorMessage.textContent = '';
+            signupBtn.disabled = true;
+            spinner.style.display = 'block';
+
+            // Basic validation
+            if (!firstName || !email || !phone || !password || !confirmPassword || !preparation) {
+                errorMessage.textContent = 'Please fill in all fields.';
+                errorMessage.style.display = 'block';
+                signupBtn.disabled = false;
+                spinner.style.display = 'none';
+                return;
+            }
+
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                errorMessage.textContent = 'Please enter a valid email address.';
+                errorMessage.style.display = 'block';
+                signupBtn.disabled = false;
+                spinner.style.display = 'none';
+                return;
+            }
+
+            // Validate phone format (basic check for 10 digits)
+            const phoneRegex = /^\d{10}$/;
+            if (!phoneRegex.test(phone)) {
+                errorMessage.textContent = 'Please enter a valid 10-digit phone number.';
+                errorMessage.style.display = 'block';
+                signupBtn.disabled = false;
+                spinner.style.display = 'none';
+                return;
+            }
+
+            // Validate password
+            if (password.length < 6) {
+                errorMessage.textContent = 'Password must be at least 6 characters long.';
+                errorMessage.style.display = 'block';
+                signupBtn.disabled = false;
+                spinner.style.display = 'none';
+                return;
+            }
+
+            // Validate confirm password
+            if (password !== confirmPassword) {
+                errorMessage.textContent = 'Passwords do not match.';
+                errorMessage.style.display = 'block';
+                signupBtn.disabled = false;
+                spinner.style.display = 'none';
+                return;
+            }
+
+            try {
+                // Create user with Firebase Authentication
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                // Prepare user data
+                const userData = {
+                    firstName: firstName,
+                    email: email,
+                    phone: phone,
+                    preparation: preparation,
+                    timestamp: Date.now()
+                };
+
+                // Save to Firebase Realtime Database using user's UID
+                await set(ref(database, 'users/' + user.uid), userData);
+
+                // Clear form and redirect
+                document.getElementById('signup-form').reset();
+                spinner.style.display = 'none';
+                window.location.href = 'login.html';
+            } catch (error) {
+                console.error('Error during signup:', error);
+                let errorMsg = 'An error occurred. Please try again.';
+                if (error.code === 'auth/email-already-in-use') {
+                    errorMsg = 'Email is already in use.';
+                } else if (error.code === 'auth/invalid-email') {
+                    errorMsg = 'Invalid email address.';
+                } else if (error.code === 'auth/weak-password') {
+                    errorMsg = 'Password is too weak.';
+                }
+                errorMessage.textContent = errorMsg;
+                errorMessage.style.display = 'block';
+                signupBtn.disabled = false;
+                spinner.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MockTute - Privacy Policy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e7f1 100%);
+            padding: 0;
+        }
+
+        .header-container {
+            width: 100%;
+            background: white;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 20px;
+            background: white;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .book-logo {
+            position: relative;
+            width: 40px;
+            height: 32px;
+            background: linear-gradient(135deg, #8a2be2, #6a0dad);
+            border-radius: 5px;
+            transform: perspective(200px) rotateY(-10deg);
+            box-shadow: 2px 2px 10px rgba(138, 43, 226, 0.2);
+            overflow: hidden;
+        }
+
+        .book-logo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 1px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-50%);
+        }
+
+        .exclamation {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: 900;
+            font-size: 16px;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: #6a0dad;
+            letter-spacing: -0.5px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .privacy-banner {
+            width: 100%;
+            background-color: #71006A;
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .privacy-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .privacy-content h2 {
+            font-size: 24px;
+            color: #6a0dad;
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+
+        .privacy-content p {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .privacy-content strong {
+            font-weight: 600;
+        }
+
+        .download-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #8a2be2, #6a0dad);
+            border: none;
+            color: white;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: fit-content;
+        }
+
+        .download-btn:hover {
+            box-shadow: 0 6px 20px rgba(138, 43, 226, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .footer-section {
+            background: #FEF6F5;
+            color: #000000;
+            padding: 40px 20px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .footer-logo i {
+            font-size: 24px;
+            color: #8B00C9;
+        }
+
+        .footer-logo span {
+            font-size: 20px;
+            font-weight: bold;
+            color: #8B00C9;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #000000;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            font-size: 18px;
+            color: #000000;
+            transition: color 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: #000000;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #000000;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            text-decoration: none;
+            color: #000000;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: #000000;
+        }
+
+        .footer-contact p {
+            font-size: 13px;
+            color: #000000;
+            margin-bottom: 5px;
+        }
+
+        .footer-contact p a {
+            color: #000000 !important;
+            text-decoration: none;
+        }
+
+        .footer-contact p a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 15px 0;
+            border-top: 1px solid rgba(189, 20, 255, 0.281);
+            margin-top: 20px;
+            font-size: 12px;
+            color: #000000;
+        }
+
+        .footer-bottom a {
+            color: #000000;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .footer-bottom a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 12px 15px;
+            }
+
+            .book-logo {
+                width: 35px;
+                height: 28px;
+            }
+
+            .logo-text {
+                font-size: 18px;
+            }
+
+            .privacy-banner {
+                font-size: 24px;
+                padding: 20px 15px;
+            }
+
+            .privacy-content {
+                padding: 15px;
+            }
+
+            .privacy-content h2 {
+                font-size: 20px;
+                margin-top: 15px;
+            }
+
+            .privacy-content p {
+                font-size: 12px;
+            }
+
+            .download-btn {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+
+            .footer-section {
+                padding: 30px 15px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .footer-brand,
+            .footer-column {
+                min-width: 100%;
+            }
+
+            .footer-logo i {
+                font-size: 20px;
+            }
+
+            .footer-logo span {
+                font-size: 16px;
+            }
+
+            .footer-social a {
+                font-size: 16px;
+            }
+
+            .footer-column h3 {
+                font-size: 16px;
+            }
+
+            .footer-column ul li a {
+                font-size: 12px;
+            }
+
+            .footer-contact p {
+                font-size: 12px;
+            }
+
+            .footer-bottom {
+                font-size: 10px;
+                padding: 10px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header-container">
+        <header class="header">
+            <div class="logo-container">
+                <div class="book-logo">
+                    <div class="exclamation">!</div>
+                </div>
+                <div class="logo-text">MockTute</div>
+            </div>
+        </header>
+    </div>
+
+    <div class="privacy-banner">Privacy Policy</div>
+
+    <div class="privacy-content">
+        <h2>Privacy Policy</h2>
+        <p><strong>Effective Date: 12/08/2025</strong></p>
+        <p>This Privacy Policy outlines how Mock Tute ("we", "our", "us") collects, uses, and protects your personal
+            information when you use our website and services.</p>
+
+        <h2>SECTION 1 – WHAT DO WE DO WITH YOUR INFORMATION?</h2>
+        <p>When you register on our platform or interact with us, we collect personal information you voluntarily
+            provide—such as your name, email address, and the course(s) you're interested in (e.g., O Level, CCC, ADCA,
+            Tally).</p>
+        <p>We also collect your IP address automatically to help us understand browser and device usage and improve user
+            experience.</p>
+        <p>We do not sell or share your data for profit. Our mission is to support students who cannot afford paid mock
+            tests by offering 100% free resources.</p>
+        <p>With your permission, we may send occasional updates about newly added mock tests or helpful study materials.
+        </p>
+
+        <h2>SECTION 2 – CONSENT</h2>
+        <p><strong>How do you give your consent?</strong></p>
+        <p>By using our site, submitting a form, or accessing our mock tests, you consent to the collection and use of
+            your information for those purposes only.</p>
+        <p>If we require your data for secondary purposes like email updates or announcements, we will ask for your
+            explicit permission or give you the option to opt out.</p>
+        <p><strong>How do I withdraw my consent?</strong></p>
+        <p>You can withdraw consent at any time by contacting us at: 📧 mocktute6@gmail.com</p>
+
+        <h2>SECTION 3 – DISCLOSURE</h2>
+        <p>We may disclose your information if required by law or if you violate our Terms of Service.</p>
+
+        <h2>SECTION 4 – PAYMENT</h2>
+        <p>Mock Tute does not collect any payments.</p>
+        <p>All mock tests and resources are completely free for students.</p>
+        <p>If any paid features or donations are introduced in the future, we will use secure, PCI-compliant gateways
+            and update this section accordingly.</p>
+
+        <h2>SECTION 5 – THIRD-PARTY SERVICES</h2>
+        <p>We may use third-party tools and services for:</p>
+        <ul>
+            <li>Analytics (e.g., Google Analytics)</li>
+            <li>Email delivery (e.g., EmailJS)</li>
+        </ul>
+        <p>These providers only access the information needed to support our platform. We encourage you to read their
+            privacy policies to understand how your data is handled.</p>
+        <p>Once you leave Mock Tute’s website or are redirected to a third-party page, our Privacy Policy no longer
+            applies.</p>
+
+        <h2>SECTION 6 – SECURITY</h2>
+        <p>We take reasonable steps and follow industry best practices to protect your personal data from loss, misuse,
+            unauthorized access, disclosure, or destruction.</p>
+
+        <h2>SECTION 7 – COOKIES</h2>
+        <p>We use cookies to maintain your session and improve user experience. These cookies do not personally identify
+            you or track your activity on other websites.</p>
+
+        <h2>SECTION 8 – AGE OF CONSENT</h2>
+        <p>By using this site, you confirm that you are:</p>
+        <ul>
+            <li>At least the age of majority in your location, or</li>
+            <li>Have parental/guardian permission if you are underage.</li>
+        </ul>
+
+        <h2>SECTION 9 – CHANGES TO THIS PRIVACY POLICY</h2>
+        <p>We reserve the right to modify this policy at any time. Updates will take effect immediately upon posting to
+            this page.</p>
+        <p>If Mock Tute is acquired or merged with another organization, your information may be transferred so that we
+            may continue providing our services.</p>
+
+        <h2>QUESTIONS OR CONTACT INFORMATION</h2>
+        <p>To access, update, or delete your personal data, or to file a complaint, please contact our Privacy Officer
+            at: 📧 mocktute6@gmail.com</p>
+
+        <button class="download-btn">Download Privacy Policy</button>
+    </div>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6236872122169105"
+        crossorigin="anonymous"></script>
+    <footer class="footer-section">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <i class="fas fa-book"></i>
+                    <span>MockTute</span>
+                </div>
+                <p>Empowering your learning journey with free resources.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="allcourse.html">Courses</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="help.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="allcourse.html">Explore Courses</a></li>
+                    <li><a href="privacypolicy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Use</a></li>
+                    <li><a href="help.html">Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-column footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: mocktute6@gmail.com</p>
+                <p>Phone: +91 93694 45575</p>
+                <p>Address: 123 Learning Lane, Tech City, India</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 MockTute. All rights reserved. | <a href="terms.html">Terms</a> | <a
+                    href="privacypolicy.html">Privacy</a></p>
+        </div>
+    </footer>
+</body>
+
+</html>
